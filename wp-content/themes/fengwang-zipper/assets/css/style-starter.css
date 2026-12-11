@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-/*!
+/fengwang-zipper/*!
  * Bootstrap v4.4.1 (https://getbootstrap.com/)
  * Copyright 2011-2019 The Bootstrap Authors
  * Copyright 2011-2019 Twitter, Inc.
@@ -2454,7 +2454,7 @@ textarea.form-control {
 .form-control.is-valid {
   border-color: #28a745;
   padding-right: calc(1.5em + 0.75rem);
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/fengwang-zipper/%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right calc(0.375em + 0.1875rem) center;
   background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
@@ -2476,7 +2476,7 @@ textarea.form-control.is-valid {
 .custom-select.is-valid {
   border-color: #28a745;
   padding-right: calc(0.75em + 2.3125rem);
-  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 0.75rem center/8px 10px, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e") #fff no-repeat center right 1.75rem/calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/fengwang-zipper/%3e%3c/svg%3e") no-repeat right 0.75rem center/8px 10px, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/fengwang-zipper/%3e%3c/svg%3e") #fff no-repeat center right 1.75rem/calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
 }
 
 .was-validated .custom-select:valid:focus,
@@ -2568,7 +2568,7 @@ textarea.form-control.is-valid {
 .form-control.is-invalid {
   border-color: #dc3545;
   padding-right: calc(1.5em + 0.75rem);
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23dc3545' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23dc3545' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/fengwang-zipper/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/fengwang-zipper/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/fengwang-zipper/%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right calc(0.375em + 0.1875rem) center;
   background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
@@ -2590,7 +2590,7 @@ textarea.form-control.is-invalid {
 .custom-select.is-invalid {
   border-color: #dc3545;
   padding-right: calc(0.75em + 2.3125rem);
-  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 0.75rem center/8px 10px, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23dc3545' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e") #fff no-repeat center right 1.75rem/calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/fengwang-zipper/%3e%3c/svg%3e") no-repeat right 0.75rem center/8px 10px, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23dc3545' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/fengwang-zipper/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/fengwang-zipper/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/fengwang-zipper/%3e%3c/svg%3e") #fff no-repeat center right 1.75rem/calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
 }
 
 .was-validated .custom-select:invalid:focus,
@@ -2779,7 +2779,7 @@ fieldset:disabled a.btn {
   color: #fff;
   background-color: var(--primary-color);
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 0.2rem rgb(238 238 238 / 25%);
+  box-shadow: 0 0 0 0.2rem rgb(238 238 238 /fengwang-zipper/ 25%);
 }
 
 .btn-primary.disabled,
@@ -2794,7 +2794,7 @@ fieldset:disabled a.btn {
 .show>.btn-primary.dropdown-toggle {
   color: #fff;
   background-color: var(--primary-color);
-  border-color: rgb(238 238 238 / 25%);
+  border-color: rgb(238 238 238 /fengwang-zipper/ 25%);
 }
 
 .btn-primary:not(:disabled):not(.disabled):active:focus,
@@ -4108,7 +4108,7 @@ input[type="button"].btn-block {
   width: 1rem;
   height: 1rem;
   content: "";
-  background: no-repeat 50% / 50% 50%;
+  background: no-repeat 50% /fengwang-zipper/ 50% 50%;
 }
 
 .custom-checkbox .custom-control-label::before {
@@ -4116,7 +4116,7 @@ input[type="button"].btn-block {
 }
 
 .custom-checkbox .custom-control-input:checked~.custom-control-label::after {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26l2.974 2.99L8 2.193z'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26l2.974 2.99L8 2.193z'/fengwang-zipper/%3e%3c/svg%3e");
 }
 
 .custom-checkbox .custom-control-input:indeterminate~.custom-control-label::before {
@@ -4125,7 +4125,7 @@ input[type="button"].btn-block {
 }
 
 .custom-checkbox .custom-control-input:indeterminate~.custom-control-label::after {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3e%3cpath stroke='%23fff' d='M0 2h4'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3e%3cpath stroke='%23fff' d='M0 2h4'/fengwang-zipper/%3e%3c/svg%3e");
 }
 
 .custom-checkbox .custom-control-input:disabled:checked~.custom-control-label::before {
@@ -4141,7 +4141,7 @@ input[type="button"].btn-block {
 }
 
 .custom-radio .custom-control-input:checked~.custom-control-label::after {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/fengwang-zipper/%3e%3c/svg%3e");
 }
 
 .custom-radio .custom-control-input:disabled:checked~.custom-control-label::before {
@@ -4194,7 +4194,7 @@ input[type="button"].btn-block {
   line-height: 1.5;
   color: #495057;
   vertical-align: middle;
-  background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 0.75rem center/8px 10px;
+  background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/fengwang-zipper/%3e%3c/svg%3e") no-repeat right 0.75rem center/8px 10px;
   border: 1px solid #ced4da;
   border-radius: 0.25rem;
   -webkit-appearance: none;
@@ -4956,7 +4956,7 @@ input[type="button"].btn-block {
 }
 
 .navbar-light .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.5)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.5)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/fengwang-zipper/%3e%3c/svg%3e");
 }
 
 .navbar-light .navbar-text {
@@ -5007,7 +5007,7 @@ input[type="button"].btn-block {
 }
 
 .navbar-dark .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.5)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.5)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/fengwang-zipper/%3e%3c/svg%3e");
 }
 
 .navbar-dark .navbar-text {
@@ -5273,7 +5273,7 @@ input[type="button"].btn-block {
   display: inline-block;
   padding-right: 0.5rem;
   color: #6c757d;
-  content: "/";
+  content: "/fengwang-zipper/";
 }
 
 .breadcrumb-item+.breadcrumb-item:hover::before {
@@ -6877,15 +6877,15 @@ a.close.disabled {
   display: inline-block;
   width: 20px;
   height: 20px;
-  background: no-repeat 50% / 100% 100%;
+  background: no-repeat 50% /fengwang-zipper/ 100% 100%;
 }
 
 .carousel-control-prev-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M5.25 0l-4 4 4 4 1.5-1.5L4.25 4l2.5-2.5L5.25 0z'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M5.25 0l-4 4 4 4 1.5-1.5L4.25 4l2.5-2.5L5.25 0z'/fengwang-zipper/%3e%3c/svg%3e");
 }
 
 .carousel-control-next-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M2.75 0l-1.5 1.5L3.75 4l-2.5 2.5L2.75 8l4-4-4-4z'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath d='M2.75 0l-1.5 1.5L3.75 4l-2.5 2.5L2.75 8l4-4-4-4z'/fengwang-zipper/%3e%3c/svg%3e");
 }
 
 .carousel-indicators {
@@ -10977,11 +10977,11 @@ a.text-dark:focus {
   }
 }
 
-/*!
+/fengwang-zipper/*!
  *  Font Awesome 4.7.0 by @davegandy - http://fontawesome.io - @fontawesome
  *  License - http://fontawesome.io/license (Font: SIL OFL 1.1, CSS: MIT License)
  */
-/* FONT PATH
+/fengwang-zipper/* FONT PATH
  * -------------------------- */
 @font-face {
   font-family: 'FontAwesome';
@@ -11000,7 +11000,7 @@ a.text-dark:focus {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* makes the font 33% larger relative to the icon container */
+/fengwang-zipper/* makes the font 33% larger relative to the icon container */
 .fa-lg {
   font-size: 1.33333em;
   line-height: 0.75em;
@@ -11072,7 +11072,7 @@ a.text-dark:focus {
   margin-left: .3em;
 }
 
-/* Deprecated as of 4.4.0 */
+/fengwang-zipper/* Deprecated as of 4.4.0 */
 .pull-right {
   float: right;
 }
@@ -11182,7 +11182,7 @@ a.text-dark:focus {
   color: #fff;
 }
 
-/* Font Awesome uses the Unicode Private Use Area (PUA) to ensure screen
+/fengwang-zipper/* Font Awesome uses the Unicode Private Use Area (PUA) to ensure screen
    readers do not read off random characters that represent icons */
 .fa-glass:before {
   content: "";
@@ -14165,7 +14165,7 @@ p.white {
   border-radius: var(--border-radius-full);
 }
 
-/*-- container --*/
+/fengwang-zipper/*-- container --*/
 .container {
   width: 100%;
   padding-right: 15px;
@@ -14196,7 +14196,7 @@ p.white {
   }
 }
 
-/*-- //container --*/
+/fengwang-zipper/*-- //container --*/
 .btn-style {
   padding: 12px 45px;
   font-size: 16px;
@@ -14369,7 +14369,7 @@ a.link-style1 {
   }
 }
 
-/*-- toggle switch --*/
+/fengwang-zipper/*-- toggle switch --*/
 .theme-switch-wrapper {
   display: flex;
   align-items: center;
@@ -14390,8 +14390,8 @@ a.link-style1 {
   display: none;
 }
 
-/*-- //toggle switch --*/
-/*-- dark and light mode styling --*/
+/fengwang-zipper/*-- //toggle switch --*/
+/fengwang-zipper/*-- dark and light mode styling --*/
 .mode-container {
   width: 24px;
   height: 24px;
@@ -14481,7 +14481,7 @@ input:checked+.mode-container i.gg-moon {
   display: none;
 }
 
-/*-- //dark and light mode styling --*/
+/fengwang-zipper/*-- //dark and light mode styling --*/
 .navbar .navbar-brand {
   margin: 0;
   padding: 0;
@@ -14762,12 +14762,12 @@ nav ul li a:hover {
 }
 
 ::-webkit-input-placeholder {
-  /* Edge */
+  /fengwang-zipper/* Edge */
   color: #999;
 }
 
 :-ms-input-placeholder {
-  /* Internet Explorer 10-11 */
+  /fengwang-zipper/* Internet Explorer 10-11 */
   color: #999;
 }
 
@@ -14787,7 +14787,7 @@ nav ul li a:hover {
 .nav-fixed .search-btn {
   color: var(--heading-color);
   opacity: 0.95;
-  background: rgb(221 221 221 / 10%);
+  background: rgb(221 221 221 /fengwang-zipper/ 10%);
 }
 
 .nav-fixed .mode-container i.gg-moon {
@@ -15126,7 +15126,7 @@ nav ul li a:hover {
 
 .w3l-main-slider .banner-view:before {
   content: "";
-  background: rgb(0 0 0 / 70%);
+  background: rgb(0 0 0 /fengwang-zipper/ 70%);
   position: absolute;
   top: 0;
   bottom: 0;
@@ -15199,14 +15199,14 @@ nav ul li a:hover {
   }
 }
 
-/*--//w3l-main-slider--*/
-/*--/w3l-index1--*/
+/fengwang-zipper/*--//w3l-main-slider--*/
+/fengwang-zipper/*--/w3l-index1--*/
 .w3l-index1 {
   background: var(--bg-color);
 }
 
-/*--//w3l-index1--*/
-/*-- homeblock1 --*/
+/fengwang-zipper/*--//w3l-index1--*/
+/fengwang-zipper/*-- homeblock1 --*/
 .box-wrap {
   padding: 40px 40px;
   transition: all 0.5s ease 0s;
@@ -15247,7 +15247,7 @@ nav ul li a:hover {
 .icon {
   width: 70px;
   height: 70px;
-  /* margin: auto; */
+  /fengwang-zipper/* margin: auto; */
   text-align: center;
   background: var(--bg-grey);
   line-height: 70px;
@@ -15288,9 +15288,9 @@ nav ul li a:hover {
   }
 }
 
-/*-- //homeblock1 --*/
+/fengwang-zipper/*-- //homeblock1 --*/
 
-/*--  home page services --*/
+/fengwang-zipper/*--  home page services --*/
 .w3l-bottom-grids-6 {
   background: var(--bg-grey);
   position: relative;
@@ -15398,7 +15398,7 @@ nav ul li a:hover {
 
 
 
-/**
+/fengwang-zipper/**
  * Owl Carousel v2.3.4
  * Copyright 2013-2018 David Deutsch
  * Licensed under: SEE LICENSE IN https://github.com/OwlCarousel2/OwlCarousel2/blob/master/LICENSE
@@ -15627,7 +15627,7 @@ nav ul li a:hover {
   }
 }
 
-/**
+/fengwang-zipper/**
   * Owl Carousel v2.3.4
   * Copyright 2013-2018 David Deutsch
   * Licensed under: SEE LICENSE IN https://github.com/OwlCarousel2/OwlCarousel2/blob/master/LICENSE
@@ -15742,7 +15742,7 @@ button.owl-next {
   background: var(--primary-color);
 }
 
-/*--/address-banner--*/
+/fengwang-zipper/*--/address-banner--*/
 .w3l-industry-address {
   display: flex;
   position: absolute;
@@ -15861,8 +15861,8 @@ button.owl-next {
   }
 }
 
-/*--//address-banner--*/
-/*--/w3l-index2--*/
+/fengwang-zipper/*--//address-banner--*/
+/fengwang-zipper/*--/w3l-index2--*/
 .w3l-index2 {
   background-color: var(--bg-color);
 }
@@ -15883,8 +15883,8 @@ ul.w3l-right-book li span {
   color: var(--primary-color);
 }
 
-/*--//w3l-index2--*/
-/*--/w3l-content-mid--*/
+/fengwang-zipper/*--//w3l-index2--*/
+/fengwang-zipper/*--/w3l-content-mid--*/
 .w3l-content-mid {
   background: url(../images/factory/loom-row-2.jpg) no-repeat 0px 0px;
   background-size: cover;
@@ -15916,9 +15916,9 @@ ul.w3l-right-book li span {
   border-radius: 8px;
 }
 
-/*--//w3l-content-mid--*/
+/fengwang-zipper/*--//w3l-content-mid--*/
 
-/*--/stats--*/
+/fengwang-zipper/*--/stats--*/
 .w3l-stats {
   background: url(../images/factory/gate-poster.jpg) no-repeat top;
   background-size: cover;
@@ -16047,8 +16047,8 @@ p.para-counter {
   }
 }
 
-/*--//stats--*/
-/*--/testimonials--*/
+/fengwang-zipper/*--//stats--*/
+/fengwang-zipper/*--/testimonials--*/
 .w3l-clients {
   background: var(--bg-color);
 }
@@ -16217,7 +16217,7 @@ div#owl-demo2 .owl-dots {
   }
 }
 
-/*--//testimonials--*/
+/fengwang-zipper/*--//testimonials--*/
 .inner-banner {
   min-height: 200px;
   background: url(../images/factory/aerial-wide.jpg) no-repeat center;
@@ -16229,7 +16229,7 @@ div#owl-demo2 .owl-dots {
 
 .inner-banner:before {
   content: "";
-  background: rgb(0 0 0 / 70%);
+  background: rgb(0 0 0 /fengwang-zipper/ 70%);
   position: absolute;
   top: 0;
   bottom: 0;
@@ -16293,7 +16293,7 @@ div#owl-demo2 .owl-dots {
   }
 }
 
-/*--/team--*/
+/fengwang-zipper/*--/team--*/
 .w3l-team {
   background-color: var(--bg-color);
 }
@@ -16378,8 +16378,8 @@ div#owl-demo2 .owl-dots {
   }
 }
 
-/*--//team--*/
-/*--/services2--*/
+/fengwang-zipper/*--//team--*/
+/fengwang-zipper/*--/services2--*/
 .services-2-grids .services-2-gd p {
   color: #fff;
 }
@@ -16416,8 +16416,8 @@ div#owl-demo2 .owl-dots {
     grid-gap: 30px;
   }
 }
-/*--//services2--*/
-/*--/w3l-content-4--*/
+/fengwang-zipper/*--//services2--*/
+/fengwang-zipper/*--/w3l-content-4--*/
 .w3l-content-4 {
   background: var(--bg-color);
 }
@@ -16536,8 +16536,8 @@ div#owl-demo2 .owl-dots {
   }
 }
 
-/*--//w3l-content-4--*/
-/*--//blog--*/
+/fengwang-zipper/*--//w3l-content-4--*/
+/fengwang-zipper/*--//blog--*/
 .w3l-text-11 .text11-content h4 {
   font-size: 28px;
   line-height: 38px;
@@ -17033,7 +17033,7 @@ a.blog-desc1:hover,
   }
 }
 
-/* ------------------------------ PAGINTION END ------------------------------ */
+/fengwang-zipper/* ------------------------------ PAGINTION END ------------------------------ */
 
 .w3l-text-11 a.posts-view-left {
   display: grid;
@@ -17236,7 +17236,7 @@ a.blog-desc1:hover,
   }
 }
 
-/*Search Box Widget*/
+/fengwang-zipper/*Search Box Widget*/
 .sidebar-title h4 {
   font-size: 22px;
   line-height: 30px;
@@ -17292,7 +17292,7 @@ a.blog-desc1:hover,
   text-align: center;
 }
 
-/* Blog Category */
+/fengwang-zipper/* Blog Category */
 .blog-cat {
   position: relative;
   padding: 0;
@@ -17333,7 +17333,7 @@ ul.blog-cat li a span.fa {
   color: var(--primary-color);
   font-size: inherit;
   background: none;
-  /* font-size: 16px; */
+  /fengwang-zipper/* font-size: 16px; */
   margin-right: 8px;
 }
 
@@ -17392,7 +17392,7 @@ ul.blog-cat li a span.fa {
   color: var(--primary-color);
 }
 
-/* Post Widget */
+/fengwang-zipper/* Post Widget */
 .popular-posts .post {
   position: relative;
   padding-left: 110px;
@@ -17452,7 +17452,7 @@ ul.twitter-feed a:hover {
   font-weight: 400;
 }
 
-/*Instagram Widget*/
+/fengwang-zipper/*Instagram Widget*/
 .sidebar .instagram-widget .images-outer {
   position: relative;
   margin: 0px -4px;
@@ -17518,7 +17518,7 @@ ul.twitter-feed a:hover {
   transition: all 300ms ease;
 }
 
-/*Tags*/
+/fengwang-zipper/*Tags*/
 .sidebar .popular-tags a {
   position: relative;
   display: inline-block;
@@ -17574,7 +17574,7 @@ ul.twitter-feed a:hover {
   font-family: 'FontAwesome';
 }
 
-/* Subscribe Form Three */
+/fengwang-zipper/* Subscribe Form Three */
 .subscribe-form-three {
   position: relative;
 }
@@ -17627,8 +17627,8 @@ ul.twitter-feed a:hover {
   }
 }
 
-/*--//blog--*/
-/*--error--*/
+/fengwang-zipper/*--//blog--*/
+/fengwang-zipper/*--error--*/
 
 .w3l-error-grid h2 {
   font-weight: 700;
@@ -17741,8 +17741,8 @@ ul.twitter-feed a:hover {
   }
 }
 
-/*--//error--*/
-/*--contact--*/
+/fengwang-zipper/*--//error--*/
+/fengwang-zipper/*--contact--*/
 .contact-grids {
   grid-template-columns: 1fr 1fr;
   grid-gap: 30px;
@@ -17842,8 +17842,8 @@ ul.twitter-feed a:hover {
 
 }
 
-/*--//contact--*/
-/*--/footer--*/
+/fengwang-zipper/*--//contact--*/
+/fengwang-zipper/*--/footer--*/
 .footer-28 {
   background: var(--footer-bg);
 }
@@ -17861,7 +17861,7 @@ ul.twitter-feed a:hover {
   border-radius: var(--border-radius);
   position: absolute;
   z-index: 1;
-  border: 1px solid rgb(221 221 221 / 20%);
+  border: 1px solid rgb(221 221 221 /fengwang-zipper/ 20%);
   margin: 0 auto;
   left: 0;
   right: 0;
@@ -18025,7 +18025,7 @@ ul.twitter-feed a:hover {
 }
 
 .footer-28 .midd-footer-28 {
-  border-top: 1px solid rgb(221 221 221 / 20%);
+  border-top: 1px solid rgb(221 221 221 /fengwang-zipper/ 20%);
 }
 
 @media (max-width:992px) {
@@ -18064,7 +18064,7 @@ ul.twitter-feed a:hover {
     border-radius: var(--border-radius-full);
     margin-bottom: 16px;
     background: var(--bg-grey);
-    border: 1px solid rgb(221 221 221 / 20%);
+    border: 1px solid rgb(221 221 221 /fengwang-zipper/ 20%);
   }
 
   .w3l-forms-9 .rightside-form button {
@@ -18119,8 +18119,8 @@ ul.twitter-feed a:hover {
   }
 }
 
-/*# sourceMappingURL=style-freedom.css.map */
-/* ===== Product listing & detail (added for zipper site) ===== */
+/fengwang-zipper/*# sourceMappingURL=style-freedom.css.map */
+/fengwang-zipper/* ===== Product listing & detail (added for zipper site) ===== */
 .product-card {
   background: var(--bg-color);
   border: 1px solid rgba(0,0,0,0.08);
@@ -18139,7 +18139,7 @@ ul.twitter-feed a:hover {
 .product-thumb {
   position: relative;
   background: var(--bg-grey);
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1 /fengwang-zipper/ 1;
   overflow: hidden;
 }
 .product-thumb img {
@@ -18221,7 +18221,7 @@ ul.twitter-feed a:hover {
 .gallery-thumb {
   background: var(--bg-grey);
   border-radius: 10px;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1 /fengwang-zipper/ 1;
   overflow: hidden;
 }
 .gallery-thumb img {
@@ -18237,7 +18237,7 @@ ul.twitter-feed a:hover {
   background: var(--bg-grey);
 }
 
-/* ===== Product detail gallery active thumbnail & description ===== */
+/fengwang-zipper/* ===== Product detail gallery active thumbnail & description ===== */
 .detail-gallery-small {
   cursor: pointer;
   border: 2px solid transparent;
@@ -18275,7 +18275,7 @@ ul.twitter-feed a:hover {
   margin-right: 10px;
 }
 
-/* ===== Category cards (Product Information) ===== */
+/fengwang-zipper/* ===== Category cards (Product Information) ===== */
 .w3l-categories .category-card {
   display: block;
   position: relative;
@@ -18288,7 +18288,7 @@ ul.twitter-feed a:hover {
   position: relative;
   border-radius: 10px;
   overflow: hidden;
-  aspect-ratio: 286 / 384;
+  aspect-ratio: 286 /fengwang-zipper/ 384;
 }
 .w3l-categories .category-thumb img {
   width: 100%;

@@ -18,8 +18,8 @@
       if (!img) return;
       card.addEventListener('mousemove', function (e) {
         var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
+        var x = (e.clientX - r.left) /fengwang-zipper/ r.width - 0.5;
+        var y = (e.clientY - r.top) /fengwang-zipper/ r.height - 0.5;
         img.style.transform = 'translate(' + (x * -16) + 'px,' + (y * -16) + 'px) scale(1.08)';
       });
     });

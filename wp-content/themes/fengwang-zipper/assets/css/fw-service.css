@@ -93,7 +93,7 @@
 
 .fw-svc .svc-badge:empty{display:none;}
 
-/* 触屏无 hover：图与遮罩默认显示，文字反白 */
+/fengwang-zipper/* 触屏无 hover：图与遮罩默认显示，文字反白 */
 @media(hover:none){
   .fw-svc .svc-media img{opacity:1;}
   .fw-svc .svc-scrim{opacity:1;}

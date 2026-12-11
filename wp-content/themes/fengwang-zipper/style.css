@@ -13,14 +13,14 @@ Text Domain: fengwang-zipper
 Tags: one-column, custom-menu, featured-images, translation-ready
 */
 
-/* 主题主样式由 assets/css/style-starter.css（Bootstrap 4.4.1 + 定制）提供，
+/fengwang-zipper/* 主题主样式由 assets/css/style-starter.css（Bootstrap 4.4.1 + 定制）提供，
    这里只放少量修正，避免和原版式打架。 */
 
 body {
 	overflow-x: hidden;
 }
 
-/* 搜索/归档等非页面视图的基础排版 */
+/fengwang-zipper/* 搜索/归档等非页面视图的基础排版 */
 .fw-plain-wrap {
 	padding: 140px 0 60px;
 }
@@ -34,7 +34,7 @@ body {
 	line-height: 1.9;
 }
 
-/* 页头 logo（透明底，深色版/浅色版随页头状态切换） */
+/fengwang-zipper/* 页头 logo（透明底，深色版/浅色版随页头状态切换） */
 .navbar-brand.fw-brand {
 	display: inline-flex;
 	align-items: center;
@@ -47,7 +47,7 @@ body {
 	width: auto;
 	display: block;
 }
-/* 页头压在深色 banner 上时用白色字版；滚动后页头变白，切回深色版 */
+/fengwang-zipper/* 页头压在深色 banner 上时用白色字版；滚动后页头变白，切回深色版 */
 .navbar-brand .fw-logo-dark {
 	display: none;
 }
@@ -58,7 +58,7 @@ header.nav-fixed .navbar-brand .fw-logo-dark {
 	display: block;
 }
 
-/* 滚动隐藏 / 重现：下滑整条上滑移出屏幕，上滑回到设定距离后滑回。
+/fengwang-zipper/* 滚动隐藏 /fengwang-zipper/ 重现：下滑整条上滑移出屏幕，上滑回到设定距离后滑回。
    触发距离阈值见 assets/js/fw-header-hide.js 顶部常量。 */
 #site-header {
 	transition: transform 0.3s ease, background-color 0.4s ease, height 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
@@ -67,7 +67,7 @@ header.nav-fixed .navbar-brand .fw-logo-dark {
 	transform: translateY(-100%);
 }
 
-/* 登录后台/预览时：固定页头下移到 WP 顶部管理栏（深色条）下方，避免被压住一截、菜单显得贴顶。
+/fengwang-zipper/* 登录后台/预览时：固定页头下移到 WP 顶部管理栏（深色条）下方，避免被压住一截、菜单显得贴顶。
    未登录的前台访客看不到管理栏，此规则不影响访客视角。 */
 body.admin-bar #site-header {
 	top: 32px;
@@ -88,14 +88,14 @@ body.admin-bar #site-header {
 	}
 }
 
-/* 桌面端：搜索框收窄 */
+/fengwang-zipper/* 桌面端：搜索框收窄 */
 @media (min-width: 992px) {
 	.navbar-expand-lg .search-bar {
 		max-width: 300px;
 	}
 }
 
-/* 产品卡片整块可点击：手型光标 + 键盘聚焦描边 */
+/fengwang-zipper/* 产品卡片整块可点击：手型光标 + 键盘聚焦描边 */
 .product-card {
 	cursor: pointer;
 }
@@ -104,9 +104,9 @@ body.admin-bar #site-header {
 	outline-offset: 3px;
 }
 
-/* ===== 产品卡：图区方形露全产品图，白色文字区收紧（方案 C） ===== */
+/fengwang-zipper/* ===== 产品卡：图区方形露全产品图，白色文字区收紧（方案 C） ===== */
 .product-card .product-thumb.product-thumb {
-	aspect-ratio: 1 / 1;
+	aspect-ratio: 1 /fengwang-zipper/ 1;
 }
 .product-card .product-body {
 	padding: 14px 16px 16px;
@@ -124,7 +124,7 @@ body.admin-bar #site-header {
 	margin-bottom: 0;
 }
 
-/* 导航「产品中心」下拉：小三角 + 悬浮面板 */
+/fengwang-zipper/* 导航「产品中心」下拉：小三角 + 悬浮面板 */
 .navbar-nav .nav-item.dropdown > .nav-link::after {
 	display: inline-block;
 	width: 0;
@@ -158,7 +158,7 @@ body.admin-bar #site-header {
 	background: #edf6f8;
 	color: #0b8ea3;
 }
-/* 桌面端：鼠标移到「产品中心」就滑下产品类目，键盘 Tab 进来也展开 */
+/fengwang-zipper/* 桌面端：鼠标移到「产品中心」就滑下产品类目，键盘 Tab 进来也展开 */
 @media (min-width: 992px) {
 	.navbar-nav .nav-item.dropdown:hover > .dropdown-menu,
 	.navbar-nav .nav-item.dropdown:focus-within > .dropdown-menu {
@@ -169,7 +169,7 @@ body.admin-bar #site-header {
 		color: var(--primary-color);
 		opacity: 1;
 	}
-	/* 悬停区补上导航与面板之间的空隙，鼠标往下走不会闪退 */
+	/fengwang-zipper/* 悬停区补上导航与面板之间的空隙，鼠标往下走不会闪退 */
 	.navbar-nav .nav-item.dropdown::after {
 		content: "";
 		position: absolute;
@@ -180,7 +180,7 @@ body.admin-bar #site-header {
 	}
 }
 @media (max-width: 991.98px) {
-	/* 手机端：点父项才展开（由 fw-nav-dropdown.js 加这个类） */
+	/fengwang-zipper/* 手机端：点父项才展开（由 fw-nav-dropdown.js 加这个类） */
 	.navbar-nav .nav-item.dropdown.fw-dd-open .dropdown-menu {
 		display: block;
 	}
@@ -197,7 +197,7 @@ body.admin-bar #site-header {
 	}
 }
 
-/* ===== 页面文案区块：卖点卡 / 规格清单 / 询价面板 / 流程步骤 / 承诺 ===== */
+/fengwang-zipper/* ===== 页面文案区块：卖点卡 /fengwang-zipper/ 规格清单 /fengwang-zipper/ 询价面板 /fengwang-zipper/ 流程步骤 /fengwang-zipper/ 承诺 ===== */
 .fw-copy-section {
 	padding: 10px 0 80px;
 }
@@ -271,7 +271,7 @@ body.admin-bar #site-header {
 	color: #fff;
 }
 
-/* 五步流程 */
+/fengwang-zipper/* 五步流程 */
 .fw-steps {
 	background: #f6f9fa;
 }
@@ -313,7 +313,7 @@ body.admin-bar #site-header {
 	color: var(--font-color);
 }
 
-/* 联系我们：四条承诺 */
+/fengwang-zipper/* 联系我们：四条承诺 */
 .fw-promise {
 	height: 100%;
 	padding: 24px 22px;
@@ -336,11 +336,11 @@ body.admin-bar #site-header {
 	color: var(--font-color);
 }
 
-/* 产品详情页：方图画廊（主图 1 + 附图 4） */
+/fengwang-zipper/* 产品详情页：方图画廊（主图 1 + 附图 4） */
 .pd-main {
 	position: relative;
 	width: 100%;
-	aspect-ratio: 1 / 1;
+	aspect-ratio: 1 /fengwang-zipper/ 1;
 	overflow: hidden;
 	background: #f3f5f6;
 	border-radius: 14px;
@@ -406,7 +406,7 @@ body.admin-bar #site-header {
 }
 .pd-thumb {
 	position: relative;
-	aspect-ratio: 1 / 1;
+	aspect-ratio: 1 /fengwang-zipper/ 1;
 	overflow: hidden;
 	background: #f3f5f6;
 	border: 2px solid transparent;
@@ -429,7 +429,7 @@ body.admin-bar #site-header {
 	outline-offset: 3px;
 }
 
-/* ===== 产品图灯箱放大 ===== */
+/fengwang-zipper/* ===== 产品图灯箱放大 ===== */
 .pd-lightbox {
 	position: fixed;
 	inset: 0;
@@ -520,14 +520,14 @@ body.pd-lb-open {
 	.pd-lightbox-figure { max-width: 92vw; }
 }
 
-/* 产品描述：文字 + 方图 */
+/fengwang-zipper/* 产品描述：文字 + 方图 */
 .pd-desc-imgs {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
 	gap: 14px;
 }
 .pd-desc-img {
-	aspect-ratio: 1 / 1;
+	aspect-ratio: 1 /fengwang-zipper/ 1;
 	overflow: hidden;
 	background: #f3f5f6;
 	border-radius: 12px;
@@ -545,13 +545,13 @@ body.pd-lb-open {
 }
 
 
-/* 子类目详情页：产品描述长图（阿里式 750 宽） */
+/fengwang-zipper/* 子类目详情页：产品描述长图（阿里式 750 宽） */
 #fw-detail-preview { padding-top: 0 !important; }
 .pd-detail-gallery { margin-top: 0; max-width: 750px; margin-left: auto; margin-right: auto; }
 .pd-detail-gallery img { display: block; width: 100%; height: auto; margin: 0; }
 @media (max-width: 991px) { .pd-detail-gallery { max-width: 100%; } }
 
-/* 详情页底部 FAQ（可折叠） */
+/fengwang-zipper/* 详情页底部 FAQ（可折叠） */
 .fw-faq { background: #f6f7f9; border-top: 1px solid #eceef1; padding-bottom: 160px; }
 .fw-faq-head { max-width: 820px; margin: 0 auto 26px; }
 .fw-faq-kicker { display: inline-block; font-size: 13px; letter-spacing: 2px; color: #d98b00; text-transform: uppercase; margin-bottom: 8px; }
@@ -570,7 +570,7 @@ body.pd-lb-open {
 .fw-faq-cta p { margin: 0; color: #55606d; }
 @media (max-width: 767px) { .fw-faq-head h3 { font-size: 21px; } .fw-faq-item p { padding-left: 30px; } .fw-faq { padding-bottom: 210px; } }
 
-/* 悬浮询盘按钮（全站，指向 /contact/） */
+/fengwang-zipper/* 悬浮询盘按钮（全站，指向 /fengwang-zipper/contact/） */
 .fw-float-cta {
 	position: fixed;
 	left: 50%;
@@ -606,7 +606,7 @@ body.pd-lb-open {
 }
 @media (min-width: 2000px) { .fw-float-cta { bottom: 80px; width: 800px; } }
 
-/* ========== 产品中心总览页：四大类目入口卡 + 类目筛选 + 全部产品格 ========== */
+/fengwang-zipper/* ========== 产品中心总览页：四大类目入口卡 + 类目筛选 + 全部产品格 ========== */
 .fw-cat-cards { margin-top: 6px; }
 .fw-cat-card {
 	display: flex;
@@ -620,7 +620,7 @@ body.pd-lb-open {
 	transition: box-shadow .28s ease, transform .28s ease, border-color .28s ease;
 }
 .fw-cat-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(20, 40, 60, .1); border-color: #dfe4ea; }
-.fw-cat-thumb { aspect-ratio: 4 / 3; overflow: hidden; background: #f5f6f8; }
+.fw-cat-thumb { aspect-ratio: 4 /fengwang-zipper/ 3; overflow: hidden; background: #f5f6f8; }
 .fw-cat-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
 .fw-cat-card:hover .fw-cat-thumb img { transform: scale(1.05); }
 .fw-cat-body { position: relative; padding: 18px 20px 20px; }
@@ -664,35 +664,35 @@ body.pd-lb-open {
 	.fw-cat-body { padding: 16px; }
 }
 
-/* ========== 内页顶部横幅：1920×500 织带机横幅（对齐参考站比例） ========== */
+/fengwang-zipper/* ========== 内页顶部横幅：1920×500 织带机横幅（对齐参考站比例） ========== */
 .inner-banner {
 	min-height: 0;
 	height: auto;
-	aspect-ratio: 1920 / 500;
-	background: url(assets/images/factory/loom-banner-1920x500.jpg) no-repeat center / cover;
+	aspect-ratio: 1920 /fengwang-zipper/ 500;
+	background: url(assets/images/factory/loom-banner-1920x500.jpg) no-repeat center /fengwang-zipper/ cover;
 }
 .inner-banner::before {
 	background: rgba(0, 0, 0, .35);
 }
 @media (max-width: 991px) {
-	.inner-banner { min-height: 0; aspect-ratio: 1920 / 500; }
+	.inner-banner { min-height: 0; aspect-ratio: 1920 /fengwang-zipper/ 500; }
 }
 @media (max-width: 768px) {
-	.inner-banner { min-height: 0; aspect-ratio: 1920 / 500; }
+	.inner-banner { min-height: 0; aspect-ratio: 1920 /fengwang-zipper/ 500; }
 }
 @media (max-width: 415px) {
-	.inner-banner { min-height: 0; aspect-ratio: 1920 / 500; }
+	.inner-banner { min-height: 0; aspect-ratio: 1920 /fengwang-zipper/ 500; }
 }
 
-/* 详情长图内的可点击导航图：图片热区自适应 */
+/fengwang-zipper/* 详情长图内的可点击导航图：图片热区自适应 */
 .fw-detail-map {
 	position: relative;
 	display: block;
 	width: 100%;
 	height: auto;
 	line-height: 0;
-	isolation: isolate;   /* 与页面其余图层彻底隔离 */
-	overflow: hidden;     /* 热区任何情况下都出不了这张图的框 */
+	isolation: isolate;   /fengwang-zipper/* 与页面其余图层彻底隔离 */
+	overflow: hidden;     /fengwang-zipper/* 热区任何情况下都出不了这张图的框 */
 	contain: layout paint;
 	z-index: 0;
 }
@@ -701,7 +701,7 @@ body.pd-lb-open {
 .fw-detail-map .fw-area {
 	position: absolute;
 	display: block;
-	background-color: transparent !important;  /* 兜底：任何全局 a 规则都染不上色 */
+	background-color: transparent !important;  /fengwang-zipper/* 兜底：任何全局 a 规则都染不上色 */
 	background-image: none !important;
 	border: 0;
 	margin: 0;
@@ -725,21 +725,21 @@ body.pd-lb-open {
 
 
 
-/* ===== 码装详情 02：整块可点（无热区、无叠加层） ===== */
+/fengwang-zipper/* ===== 码装详情 02：整块可点（无热区、无叠加层） ===== */
 .fw-02grid { display: block; width: 100%; line-height: 0; font-size: 0; }
 .fw-02row { display: flex; flex-wrap: nowrap; align-items: stretch; width: 100%; margin: 0; padding: 0; }
 .fw-02row a { display: block; flex: 0 0 50%; width: 50%; margin: 0; padding: 0; line-height: 0; font-size: 0; }
 .fw-02row img { display: block; width: 100%; height: auto; margin: 0; border: 0; }
-/* 悬停不改图片明度（opacity 轻微变淡，肉眼看就是泛白） */
+/fengwang-zipper/* 悬停不改图片明度（opacity 轻微变淡，肉眼看就是泛白） */
 @media (max-width: 575px) { .fw-02row { flex-wrap: wrap; } .fw-02row a { flex: 0 0 100%; width: 100%; } }
 
-/* 详情图整图跳转（无热区） */
+/fengwang-zipper/* 详情图整图跳转（无热区） */
 .fw-detail-link { display: block; width: 100%; margin: 0; padding: 0; line-height: 0; font-size: 0; }
 .fw-detail-link img { display: block; width: 100%; height: auto; margin: 0; }
-/* 悬停不改图片明度，避免“一变淡就泛白”的观感 */
+/fengwang-zipper/* 悬停不改图片明度，避免“一变淡就泛白”的观感 */
 
 
-/* ===== 修掉主题全局 a:hover{opacity:.8}：详情图一悬停就整张变淡（肉眼看就是泛白） ===== */
+/fengwang-zipper/* ===== 修掉主题全局 a:hover{opacity:.8}：详情图一悬停就整张变淡（肉眼看就是泛白） ===== */
 .pd-detail-gallery a,
 .pd-detail-gallery a:hover,
 .pd-detail-gallery a:focus,
@@ -755,7 +755,7 @@ body.pd-lb-open {
 }
 .pd-detail-gallery a img { opacity: 1 !important; }
 
-/* ===== 首页「产品中心」类目卡：统一成一整张卡片（上图下白名条，同宽同圆角，去掉悬浮贴纸感） ===== */
+/fengwang-zipper/* ===== 首页「产品中心」类目卡：统一成一整张卡片（上图下白名条，同宽同圆角，去掉悬浮贴纸感） ===== */
 .w3l-categories .row {
 	margin-left: 0;
 	margin-right: 0;
@@ -768,7 +768,7 @@ body.pd-lb-open {
 	padding-left: 0;
 	padding-right: 0;
 	margin-top: 0 !important;
-	font-size: 0; /* 去掉标题条后面残留的 &nbsp; 占位 */
+	font-size: 0; /fengwang-zipper/* 去掉标题条后面残留的 &nbsp; 占位 */
 	background: #fff;
 	border: 1px solid #eceff3;
 	border-radius: 12px;
@@ -783,7 +783,7 @@ body.pd-lb-open {
 	box-shadow: 0 16px 34px rgba(20, 40, 60, .13);
 }
 .w3l-categories .category-thumb {
-	aspect-ratio: 1 / 1;
+	aspect-ratio: 1 /fengwang-zipper/ 1;
 	border-radius: 0;
 	background: var(--bg-grey);
 }
@@ -791,11 +791,11 @@ body.pd-lb-open {
 .w3l-categories .col-lg-3:hover .category-thumb img,
 .w3l-categories .col-md-6:hover .category-thumb img,
 .w3l-categories .col-sm-12:hover .category-thumb img { transform: scale(1.05); }
-/* 隐藏标题条后面 WP 自动生成的空 <p>&nbsp;</p> 占位 */
+/fengwang-zipper/* 隐藏标题条后面 WP 自动生成的空 <p>&nbsp;</p> 占位 */
 .w3l-categories .col-lg-3 > p,
 .w3l-categories .col-md-6 > p,
 .w3l-categories .col-sm-12 > p { display: none; }
-/* 卡片为相对定位容器，stretched-link 空锚点铺满整卡，整张卡可点击跳转 */
+/fengwang-zipper/* 卡片为相对定位容器，stretched-link 空锚点铺满整卡，整张卡可点击跳转 */
 .w3l-categories .category-card {
 	position: relative;
 	display: block;
@@ -835,12 +835,12 @@ body.pd-lb-open {
 @media (max-width: 767.98px) {
 	.w3l-categories .col-sm-12 { flex: 0 0 100%; max-width: 100%; }
 }
-/* 宽屏下产品区容器放宽，卡片整体更大气 */
+/fengwang-zipper/* 宽屏下产品区容器放宽，卡片整体更大气 */
 @media (min-width: 1200px) {
 	.w3l-categories .container { max-width: 1360px; }
 }
 
-/* 主图 + 5 张附图：六格一排 */
+/fengwang-zipper/* 主图 + 5 张附图：六格一排 */
 .pd-thumbs-6 {
 	grid-template-columns: repeat(6, 1fr);
 	gap: 6px;
@@ -849,7 +849,7 @@ body.pd-lb-open {
 	.pd-thumbs-6 { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* ===== 工厂概况数字：进入视口中间渐显（默认可见，JS 接管后再隐藏） ===== */
+/fengwang-zipper/* ===== 工厂概况数字：进入视口中间渐显（默认可见，JS 接管后再隐藏） ===== */
 .w3l-stats .stats_info.fw-arm {
 	opacity: 0;
 	transform: translateY(18px);
@@ -869,12 +869,12 @@ body.pd-lb-open {
 	}
 }
 
-/* ===== 客户评价轮播：左右翻页按钮 ===== */
+/fengwang-zipper/* ===== 客户评价轮播：左右翻页按钮 ===== */
 #owl-demo2 {
 	position: relative;
 }
 
-/* 宽屏：轮播容器两侧留出箭头通道，卡片内缩、箭头完整露出；窄屏保持原容器 */
+/fengwang-zipper/* 宽屏：轮播容器两侧留出箭头通道，卡片内缩、箭头完整露出；窄屏保持原容器 */
 @media (min-width: 1500px) {
 	#owl-demo2 {
 		margin-left: -90px;
@@ -945,7 +945,7 @@ body.pd-lb-open {
 	}
 }
 
-/* ===== 工厂概况区块背景：厂房航拍俯瞰图，整区铺满（桌面固定视差，窄屏回退滚动） ===== */
+/fengwang-zipper/* ===== 工厂概况区块背景：厂房航拍俯瞰图，整区铺满（桌面固定视差，窄屏回退滚动） ===== */
 .w3l-stats {
 	background: url(assets/images/factory/aerial-campus.jpg) no-repeat center center;
 	background-size: cover;
@@ -962,7 +962,7 @@ body.pd-lb-open {
 	}
 }
 
-/* ===== 首页首屏：视频 hero（替代原先的四图轮播） ===== */
+/fengwang-zipper/* ===== 首页首屏：视频 hero（替代原先的四图轮播） ===== */
 .fw-hero-video {
 	position: relative;
 	min-height: 730px;
@@ -991,7 +991,7 @@ body.pd-lb-open {
 	object-position: center center;
 }
 
-/* 左侧压暗保证文字可读，右侧留亮部展示车间画面 */
+/fengwang-zipper/* 左侧压暗保证文字可读，右侧留亮部展示车间画面 */
 .fw-hero-video .fw-hero-media::after {
 	content: "";
 	position: absolute;
@@ -1058,7 +1058,7 @@ body.pd-lb-open {
 	}
 }
 
-/* 修正：grid 子项默认 min-width:auto 会把文字撑出视口 */
+/fengwang-zipper/* 修正：grid 子项默认 min-width:auto 会把文字撑出视口 */
 .fw-hero-video > * {
 	min-width: 0;
 }
@@ -1072,7 +1072,7 @@ body.pd-lb-open {
 }
 
 @media (max-width: 767.98px) {
-	/* 手机上联系方式块会盖住视频主体，交给页面下方与页脚承接 */
+	/fengwang-zipper/* 手机上联系方式块会盖住视频主体，交给页面下方与页脚承接 */
 	.fw-hero-video .w3l-industry-address {
 		display: none;
 	}
@@ -1082,12 +1082,12 @@ body.pd-lb-open {
 	}
 }
 
-/* 修正 2：默认 auto 轨道按 max-content 撑开，改用可收缩轨道 */
+/fengwang-zipper/* 修正 2：默认 auto 轨道按 max-content 撑开，改用可收缩轨道 */
 .fw-hero-video {
 	grid-template-columns: minmax(0, 1fr);
 }
 
-/* 手机端标题：避免末行只剩一个字的尴尬换行 */
+/fengwang-zipper/* 手机端标题：避免末行只剩一个字的尴尬换行 */
 @media (max-width: 575.98px) {
 	.fw-hero-video .banner-info-bg h5 {
 		font-size: 22px;
@@ -1100,7 +1100,7 @@ body.pd-lb-open {
 	}
 }
 
-/* 覆盖 fw-design-system.css（后加载）对 hero 标题的影响：提高选择器特异性 */
+/fengwang-zipper/* 覆盖 fw-design-system.css（后加载）对 hero 标题的影响：提高选择器特异性 */
 @media (max-width: 575.98px) {
 	.w3l-main-slider.fw-hero-video .banner-info-bg h5 {
 		font-size: 22px;
@@ -1113,7 +1113,7 @@ body.pd-lb-open {
 	}
 }
 
-/* 遮罩减淡一档：原 90/74% 压得太狠，画面发闷发灰 */
+/fengwang-zipper/* 遮罩减淡一档：原 90/74% 压得太狠，画面发闷发灰 */
 .fw-hero-video .fw-hero-media::after {
 	background:
 		linear-gradient(90deg, rgba(6,10,16,.80) 0%, rgba(6,10,16,.56) 42%, rgba(6,10,16,.20) 78%, rgba(6,10,16,.08) 100%),

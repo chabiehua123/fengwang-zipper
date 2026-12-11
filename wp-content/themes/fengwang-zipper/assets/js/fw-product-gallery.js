@@ -152,7 +152,7 @@
 			img.src = lbImgSrc(lbIndex);
 			var it = items[lbIndex];
 			img.alt = it && it.alt ? it.alt : '';
-			count.textContent = (lbIndex + 1) + ' / ' + items.length;
+			count.textContent = (lbIndex + 1) + ' /fengwang-zipper/ ' + items.length;
 		}
 
 		function closeLb() {
