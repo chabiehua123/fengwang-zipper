@@ -3,7 +3,7 @@
  * Copyright 2013-2018 David Deutsch
  * Licensed under: SEE LICENSE IN https://github.com/OwlCarousel2/OwlCarousel2/blob/master/LICENSE
  */
-/fengwang-zipper/**
+/**
  * Owl carousel
  * @version 2.3.4
  * @author Bartosz Wojciechowski
@@ -17,7 +17,7 @@
  */
 ;(function($, window, document, undefined) {
 
-	/fengwang-zipper/**
+	/**
 	 * Creates a carousel.
 	 * @class The Owl Carousel.
 	 * @public
@@ -26,110 +26,110 @@
 	 */
 	function Owl(element, options) {
 
-		/fengwang-zipper/**
+		/**
 		 * Current settings for the carousel.
 		 * @public
 		 */
 		this.settings = null;
 
-		/fengwang-zipper/**
+		/**
 		 * Current options set by the caller including defaults.
 		 * @public
 		 */
 		this.options = $.extend({}, Owl.Defaults, options);
 
-		/fengwang-zipper/**
+		/**
 		 * Plugin element.
 		 * @public
 		 */
 		this.$element = $(element);
 
-		/fengwang-zipper/**
+		/**
 		 * Proxied event handlers.
 		 * @protected
 		 */
 		this._handlers = {};
 
-		/fengwang-zipper/**
+		/**
 		 * References to the running plugins of this carousel.
 		 * @protected
 		 */
 		this._plugins = {};
 
-		/fengwang-zipper/**
+		/**
 		 * Currently suppressed events to prevent them from being retriggered.
 		 * @protected
 		 */
 		this._supress = {};
 
-		/fengwang-zipper/**
+		/**
 		 * Absolute current position.
 		 * @protected
 		 */
 		this._current = null;
 
-		/fengwang-zipper/**
+		/**
 		 * Animation speed in milliseconds.
 		 * @protected
 		 */
 		this._speed = null;
 
-		/fengwang-zipper/**
+		/**
 		 * Coordinates of all items in pixel.
 		 * @todo The name of this member is missleading.
 		 * @protected
 		 */
 		this._coordinates = [];
 
-		/fengwang-zipper/**
+		/**
 		 * Current breakpoint.
 		 * @todo Real media queries would be nice.
 		 * @protected
 		 */
 		this._breakpoint = null;
 
-		/fengwang-zipper/**
+		/**
 		 * Current width of the plugin element.
 		 */
 		this._width = null;
 
-		/fengwang-zipper/**
+		/**
 		 * All real items.
 		 * @protected
 		 */
 		this._items = [];
 
-		/fengwang-zipper/**
+		/**
 		 * All cloned items.
 		 * @protected
 		 */
 		this._clones = [];
 
-		/fengwang-zipper/**
+		/**
 		 * Merge values of all items.
 		 * @todo Maybe this could be part of a plugin.
 		 * @protected
 		 */
 		this._mergers = [];
 
-		/fengwang-zipper/**
+		/**
 		 * Widths of all items.
 		 */
 		this._widths = [];
 
-		/fengwang-zipper/**
+		/**
 		 * Invalidated parts within the update process.
 		 * @protected
 		 */
 		this._invalidated = {};
 
-		/fengwang-zipper/**
+		/**
 		 * Ordered list of workers for the update process.
 		 * @protected
 		 */
 		this._pipe = [];
 
-		/fengwang-zipper/**
+		/**
 		 * Current state information for the drag operation.
 		 * @todo #261
 		 * @protected
@@ -145,7 +145,7 @@
 			direction: null
 		};
 
-		/fengwang-zipper/**
+		/**
 		 * Current state information and their tags.
 		 * @type {Object}
 		 * @protected
@@ -179,7 +179,7 @@
 		this.initialize();
 	}
 
-	/fengwang-zipper/**
+	/**
 	 * Default options for the carousel.
 	 * @public
 	 */
@@ -234,7 +234,7 @@
 		grabClass: 'owl-grab'
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Enumeration for width.
 	 * @public
 	 * @readonly
@@ -246,7 +246,7 @@
 		Outer: 'outer'
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Enumeration for types.
 	 * @public
 	 * @readonly
@@ -257,13 +257,13 @@
 		State: 'state'
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Contains all registered plugins.
 	 * @public
 	 */
 	Owl.Plugins = {};
 
-	/fengwang-zipper/**
+	/**
 	 * List of workers involved in the update process.
 	 */
 	Owl.Workers = [ {
@@ -300,7 +300,7 @@
 	}, {
 		filter: [ 'width', 'items', 'settings' ],
 		run: function(cache) {
-			var width = (this.width() /fengwang-zipper/ this.settings.items).toFixed(3) - this.settings.margin,
+			var width = (this.width() / this.settings.items).toFixed(3) - this.settings.margin,
 				merge = null,
 				iterator = this._items.length,
 				grid = !this.settings.autoWidth,
@@ -330,18 +330,18 @@
 				settings = this.settings,
 				// TODO: Should be computed from number of min width items in stage
 				view = Math.max(settings.items * 2, 4),
-				size = Math.ceil(items.length /fengwang-zipper/ 2) * 2,
+				size = Math.ceil(items.length / 2) * 2,
 				repeat = settings.loop && items.length ? settings.rewind ? view : Math.max(view, size) : 0,
 				append = '',
 				prepend = '';
 
-			repeat /fengwang-zipper/= 2;
+			repeat /= 2;
 
 			while (repeat > 0) {
 				// Switch to only using appended clones
-				clones.push(this.normalize(clones.length /fengwang-zipper/ 2, true));
+				clones.push(this.normalize(clones.length / 2, true));
 				append = append + items[clones[clones.length - 1]][0].outerHTML;
-				clones.push(this.normalize(items.length - 1 - (clones.length - 1) /fengwang-zipper/ 2, true));
+				clones.push(this.normalize(items.length - 1 - (clones.length - 1) / 2, true));
 				prepend = items[clones[clones.length - 1]][0].outerHTML + prepend;
 				repeat -= 1;
 			}
@@ -445,7 +445,7 @@
 		}
 	} ];
 
-	/fengwang-zipper/**
+	/**
 	 * Create the stage DOM element
 	 */
 	Owl.prototype.initializeStage = function() {
@@ -469,7 +469,7 @@
 		this.$element.append(this.$stage.parent());
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Create item DOM elements
 	 */
 	Owl.prototype.initializeItems = function() {
@@ -507,7 +507,7 @@
 			.addClass(this.options.loadedClass);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Initializes the carousel.
 	 * @protected
 	 */
@@ -538,7 +538,7 @@
 		this.trigger('initialized');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * @returns {Boolean} visibility of $element
 	 *                    if you know the carousel will always be visible you can set `checkVisibility` to `false` to
 	 *                    prevent the expensive browser layout forced reflow the $element.is(':visible') does
@@ -549,7 +549,7 @@
 			: true;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Setups the current settings.
 	 * @todo Remove responsive classes. Why should adaptive designs be brought into IE8?
 	 * @todo Support for media queries by using `matchMedia` would be nice.
@@ -591,7 +591,7 @@
 		this.trigger('changed', { property: { name: 'settings', value: this.settings } });
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Updates option logic if necessery.
 	 * @protected
 	 */
@@ -602,7 +602,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Prepares an item before add.
 	 * @todo Rename event parameter `content` to `item`.
 	 * @protected
@@ -612,7 +612,7 @@
 		var event = this.trigger('prepare', { content: item });
 
 		if (!event.data) {
-			event.data = $('<' + this.settings.itemElement + '/fengwang-zipper/>')
+			event.data = $('<' + this.settings.itemElement + '/>')
 				.addClass(this.options.itemClass).append(item)
 		}
 
@@ -621,7 +621,7 @@
 		return event.data;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Updates the view.
 	 * @public
 	 */
@@ -643,7 +643,7 @@
 		!this.is('valid') && this.enter('valid');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets the width of the view.
 	 * @public
 	 * @param {Owl.Width} [dimension=Owl.Width.Default] - The dimension to return.
@@ -660,7 +660,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Refreshes the carousel primarily for adaptive purposes.
 	 * @public
 	 */
@@ -682,7 +682,7 @@
 		this.trigger('refreshed');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Checks window `resize` event.
 	 * @protected
 	 */
@@ -691,7 +691,7 @@
 		this.resizeTimer = window.setTimeout(this._handlers.onResize, this.settings.responsiveRefreshRate);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Checks window `resize` event.
 	 * @protected
 	 */
@@ -723,7 +723,7 @@
 		this.trigger('resized');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Registers event handlers.
 	 * @todo Check `msPointerEnabled`
 	 * @todo #261
@@ -750,7 +750,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Handles `touchstart` and `mousedown` events.
 	 * @todo Horizontal swipe threshold as option
 	 * @todo #261
@@ -765,7 +765,7 @@
 		}
 
 		if ($.support.transform) {
-			stage = this.$stage.css('transform').replace(/fengwang-zipper/.*\(|\)| /fengwang-zipper/g, '').split(',');
+			stage = this.$stage.css('transform').replace(/.*\(|\)| /g, '').split(',');
 			stage = {
 				x: stage[stage.length === 16 ? 12 : 4],
 				y: stage[stage.length === 16 ? 13 : 5]
@@ -813,7 +813,7 @@
 		}, this));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Handles the `touchmove` and `mousemove` events.
 	 * @todo #261
 	 * @protected
@@ -839,7 +839,7 @@
 		} else {
 			minimum = this.settings.rtl ? this.coordinates(this.maximum()) : this.coordinates(this.minimum());
 			maximum = this.settings.rtl ? this.coordinates(this.minimum()) : this.coordinates(this.maximum());
-			pull = this.settings.pullDrag ? -1 * delta.x /fengwang-zipper/ 5 : 0;
+			pull = this.settings.pullDrag ? -1 * delta.x / 5 : 0;
 			stage.x = Math.max(Math.min(stage.x, minimum + pull), maximum + pull);
 		}
 
@@ -848,7 +848,7 @@
 		this.animate(stage.x);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Handles the `touchend` and `mouseup` events.
 	 * @todo #261
 	 * @todo Threshold for click event
@@ -885,7 +885,7 @@
 		this.trigger('dragged');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets absolute position of the closest item for a coordinate.
 	 * @todo Setting `freeDrag` makes `closest` not reusable. See #165.
 	 * @protected
@@ -929,7 +929,7 @@
 		return position;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Animates the stage.
 	 * @todo #270
 	 * @public
@@ -948,7 +948,7 @@
 		if ($.support.transform3d && $.support.transition) {
 			this.$stage.css({
 				transform: 'translate3d(' + coordinate + 'px,0px,0px)',
-				transition: (this.speed() /fengwang-zipper/ 1000) + 's' + (
+				transition: (this.speed() / 1000) + 's' + (
 					this.settings.slideTransition ? ' ' + this.settings.slideTransition : ''
 				)
 			});
@@ -963,7 +963,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Checks whether the carousel is in a specific state or not.
 	 * @param {String} state - The state to check.
 	 * @returns {Boolean} - The flag which indicates if the carousel is busy.
@@ -972,7 +972,7 @@
 		return this._states.current[state] && this._states.current[state] > 0;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Sets the absolute position of the current item.
 	 * @public
 	 * @param {Number} [position] - The new absolute position or nothing to leave it unchanged.
@@ -1006,7 +1006,7 @@
 		return this._current;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Invalidates the given part of the update routine.
 	 * @param {String} [part] - The part to invalidate.
 	 * @returns {Array.<String>} - The invalidated parts.
@@ -1019,7 +1019,7 @@
 		return $.map(this._invalidated, function(v, i) { return i });
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Resets the absolute position of the current item.
 	 * @public
 	 * @param {Number} position - The absolute position of the new item.
@@ -1041,7 +1041,7 @@
 		this.release([ 'translate', 'translated' ]);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Normalizes an absolute or a relative position of an item.
 	 * @public
 	 * @param {Number} position - The absolute or relative position to normalize.
@@ -1055,24 +1055,24 @@
 		if (!this.isNumeric(position) || n < 1) {
 			position = undefined;
 		} else if (position < 0 || position >= n + m) {
-			position = ((position - m /fengwang-zipper/ 2) % n + n) % n + m /fengwang-zipper/ 2;
+			position = ((position - m / 2) % n + n) % n + m / 2;
 		}
 
 		return position;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Converts an absolute position of an item into a relative one.
 	 * @public
 	 * @param {Number} position - The absolute position to convert.
 	 * @returns {Number} - The converted position.
 	 */
 	Owl.prototype.relative = function(position) {
-		position -= this._clones.length /fengwang-zipper/ 2;
+		position -= this._clones.length / 2;
 		return this.normalize(position, true);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets the maximum position for the current item.
 	 * @public
 	 * @param {Boolean} [relative=false] - Whether to return an absolute position or a relative position.
@@ -1086,7 +1086,7 @@
 			elementWidth;
 
 		if (settings.loop) {
-			maximum = this._clones.length /fengwang-zipper/ 2 + this._items.length - 1;
+			maximum = this._clones.length / 2 + this._items.length - 1;
 		} else if (settings.autoWidth || settings.merge) {
 			iterator = this._items.length;
 			if (iterator) {
@@ -1107,23 +1107,23 @@
 		}
 
 		if (relative) {
-			maximum -= this._clones.length /fengwang-zipper/ 2;
+			maximum -= this._clones.length / 2;
 		}
 
 		return Math.max(maximum, 0);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets the minimum position for the current item.
 	 * @public
 	 * @param {Boolean} [relative=false] - Whether to return an absolute position or a relative position.
 	 * @returns {Number}
 	 */
 	Owl.prototype.minimum = function(relative) {
-		return relative ? 0 : this._clones.length /fengwang-zipper/ 2;
+		return relative ? 0 : this._clones.length / 2;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets an item at the specified relative position.
 	 * @public
 	 * @param {Number} [position] - The relative position of the item.
@@ -1138,7 +1138,7 @@
 		return this._items[position];
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets an item at the specified relative position.
 	 * @public
 	 * @param {Number} [position] - The relative position of the item.
@@ -1153,16 +1153,16 @@
 		return this._mergers[position];
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets the absolute positions of clones for an item.
 	 * @public
 	 * @param {Number} [position] - The relative position of the item.
 	 * @returns {Array.<Number>} - The absolute positions of clones for the item or all if no position was given.
 	 */
 	Owl.prototype.clones = function(position) {
-		var odd = this._clones.length /fengwang-zipper/ 2,
+		var odd = this._clones.length / 2,
 			even = odd + this._items.length,
-			map = function(index) { return index % 2 === 0 ? even + index /fengwang-zipper/ 2 : odd - (index + 1) /fengwang-zipper/ 2 };
+			map = function(index) { return index % 2 === 0 ? even + index / 2 : odd - (index + 1) / 2 };
 
 		if (position === undefined) {
 			return $.map(this._clones, function(v, i) { return map(i) });
@@ -1171,7 +1171,7 @@
 		return $.map(this._clones, function(v, i) { return v === position ? map(i) : null });
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Sets the current animation speed.
 	 * @public
 	 * @param {Number} [speed] - The animation speed in milliseconds or nothing to leave it unchanged.
@@ -1185,7 +1185,7 @@
 		return this._speed;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets the coordinate of an item.
 	 * @todo The name of this method is missleanding.
 	 * @public
@@ -1210,7 +1210,7 @@
 			}
 
 			coordinate = this._coordinates[position];
-			coordinate += (this.width() - coordinate + (this._coordinates[newPosition] || 0)) /fengwang-zipper/ 2 * multiplier;
+			coordinate += (this.width() - coordinate + (this._coordinates[newPosition] || 0)) / 2 * multiplier;
 		} else {
 			coordinate = this._coordinates[newPosition] || 0;
 		}
@@ -1220,7 +1220,7 @@
 		return coordinate;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Calculates the speed for a translation.
 	 * @protected
 	 * @param {Number} from - The absolute position of the start item.
@@ -1236,7 +1236,7 @@
 		return Math.min(Math.max(Math.abs(to - from), 1), 6) * Math.abs((factor || this.settings.smartSpeed));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Slides to the specified item.
 	 * @public
 	 * @param {Number} position - The position of the item.
@@ -1252,7 +1252,7 @@
 			maximum = this.maximum();
 
 		if (this.settings.loop) {
-			if (!this.settings.rewind && Math.abs(distance) > items /fengwang-zipper/ 2) {
+			if (!this.settings.rewind && Math.abs(distance) > items / 2) {
 				distance += direction * -1 * items;
 			}
 
@@ -1279,7 +1279,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Slides to the next item.
 	 * @public
 	 * @param {Number} [speed] - The time in milliseconds for the transition.
@@ -1289,7 +1289,7 @@
 		this.to(this.relative(this.current()) + 1, speed);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Slides to the previous item.
 	 * @public
 	 * @param {Number} [speed] - The time in milliseconds for the transition.
@@ -1299,7 +1299,7 @@
 		this.to(this.relative(this.current()) - 1, speed);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Handles the end of an animation.
 	 * @protected
 	 * @param {Event} event - The event arguments.
@@ -1320,7 +1320,7 @@
 		this.trigger('translated');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets viewport width.
 	 * @protected
 	 * @return {Number} - The width in pixel.
@@ -1339,7 +1339,7 @@
 		return width;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Replaces the current content.
 	 * @public
 	 * @param {HTMLElement|jQuery|String} content - The new content.
@@ -1370,7 +1370,7 @@
 		this.invalidate('items');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Adds an item.
 	 * @todo Use `item` instead of `content` for the event arguments.
 	 * @public
@@ -1405,7 +1405,7 @@
 		this.trigger('added', { content: content, position: position });
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Removes an item by its position.
 	 * @todo Use `item` instead of `content` for the event arguments.
 	 * @public
@@ -1429,7 +1429,7 @@
 		this.trigger('removed', { content: null, position: position });
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Preloads images with auto width.
 	 * @todo Replace by a more generic approach
 	 * @protected
@@ -1447,7 +1447,7 @@
 		}, this));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Destroys the carousel.
 	 * @public
 	 */
@@ -1483,7 +1483,7 @@
 			.removeData('owl.carousel');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Operators to calculate right-to-left and left-to-right.
 	 * @protected
 	 * @param {Number} [a] - The left side operand.
@@ -1506,7 +1506,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Attaches to an internal event.
 	 * @protected
 	 * @param {HTMLElement} element - The event source.
@@ -1522,7 +1522,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Detaches from an internal event.
 	 * @protected
 	 * @param {HTMLElement} element - The event source.
@@ -1538,7 +1538,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Triggers a public event.
 	 * @todo Remove `status`, `relatedTarget` should be used instead.
 	 * @protected
@@ -1578,7 +1578,7 @@
 		return event;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Enters a state.
 	 * @param name - The state name.
 	 */
@@ -1592,7 +1592,7 @@
 		}, this));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Leaves a state.
 	 * @param name - The state name.
 	 */
@@ -1602,7 +1602,7 @@
 		}, this));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Registers an event or state.
 	 * @public
 	 * @param {Object} object - The event or state to register.
@@ -1636,7 +1636,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Suppresses events.
 	 * @protected
 	 * @param {Array.<String>} events - The events to suppress.
@@ -1647,7 +1647,7 @@
 		}, this));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Releases suppressed events.
 	 * @protected
 	 * @param {Array.<String>} events - The events to release.
@@ -1658,7 +1658,7 @@
 		}, this));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets unified pointer coordinates from event.
 	 * @todo #261
 	 * @protected
@@ -1685,7 +1685,7 @@
 		return result;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Determines if the input is a Number or something that can be coerced to a Number
 	 * @protected
 	 * @param {Number|String|Object|Array|Boolean|RegExp|Function|Symbol} - The input to be tested
@@ -1695,7 +1695,7 @@
 		return !isNaN(parseFloat(number));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets the difference of two vectors.
 	 * @todo #261
 	 * @protected
@@ -1710,7 +1710,7 @@
 		};
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * The jQuery Plugin for the Owl Carousel
 	 * @todo Navigation plugin `next` and `prev`
 	 * @public
@@ -1746,7 +1746,7 @@
 		});
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * The constructor for the jQuery Plugin
 	 * @public
 	 */
@@ -1754,7 +1754,7 @@
 
 })(window.Zepto || window.jQuery, window, document);
 
-/fengwang-zipper/**
+/**
  * AutoRefresh Plugin
  * @version 2.3.4
  * @author Artus Kolanowski
@@ -1763,34 +1763,34 @@
  */
 ;(function($, window, document, undefined) {
 
-	/fengwang-zipper/**
+	/**
 	 * Creates the auto refresh plugin.
 	 * @class The Auto Refresh Plugin
 	 * @param {Owl} carousel - The Owl Carousel
 	 */
 	var AutoRefresh = function(carousel) {
-		/fengwang-zipper/**
+		/**
 		 * Reference to the core.
 		 * @protected
 		 * @type {Owl}
 		 */
 		this._core = carousel;
 
-		/fengwang-zipper/**
+		/**
 		 * Refresh interval.
 		 * @protected
 		 * @type {number}
 		 */
 		this._interval = null;
 
-		/fengwang-zipper/**
+		/**
 		 * Whether the element is currently visible or not.
 		 * @protected
 		 * @type {Boolean}
 		 */
 		this._visible = null;
 
-		/fengwang-zipper/**
+		/**
 		 * All event handlers.
 		 * @protected
 		 * @type {Object}
@@ -1810,7 +1810,7 @@
 		this._core.$element.on(this._handlers);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Default options.
 	 * @public
 	 */
@@ -1819,7 +1819,7 @@
 		autoRefreshInterval: 500
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Watches the element.
 	 */
 	AutoRefresh.prototype.watch = function() {
@@ -1831,7 +1831,7 @@
 		this._interval = window.setInterval($.proxy(this.refresh, this), this._core.settings.autoRefreshInterval);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Refreshes the element.
 	 */
 	AutoRefresh.prototype.refresh = function() {
@@ -1846,7 +1846,7 @@
 		this._visible && (this._core.invalidate('width') && this._core.refresh());
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Destroys the plugin.
 	 */
 	AutoRefresh.prototype.destroy = function() {
@@ -1866,7 +1866,7 @@
 
 })(window.Zepto || window.jQuery, window, document);
 
-/fengwang-zipper/**
+/**
  * Lazy Plugin
  * @version 2.3.4
  * @author Bartosz Wojciechowski
@@ -1875,28 +1875,28 @@
  */
 ;(function($, window, document, undefined) {
 
-	/fengwang-zipper/**
+	/**
 	 * Creates the lazy plugin.
 	 * @class The Lazy Plugin
 	 * @param {Owl} carousel - The Owl Carousel
 	 */
 	var Lazy = function(carousel) {
 
-		/fengwang-zipper/**
+		/**
 		 * Reference to the core.
 		 * @protected
 		 * @type {Owl}
 		 */
 		this._core = carousel;
 
-		/fengwang-zipper/**
+		/**
 		 * Already loaded items.
 		 * @protected
 		 * @type {Array.<jQuery>}
 		 */
 		this._loaded = [];
 
-		/fengwang-zipper/**
+		/**
 		 * Event handlers.
 		 * @protected
 		 * @type {Object}
@@ -1913,7 +1913,7 @@
 
 				if ((e.property && e.property.name == 'position') || e.type == 'initialized') {
 					var settings = this._core.settings,
-						n = (settings.center && Math.ceil(settings.items /fengwang-zipper/ 2) || settings.items),
+						n = (settings.center && Math.ceil(settings.items / 2) || settings.items),
 						i = ((settings.center && n * -1) || 0),
 						position = (e.property && e.property.value !== undefined ? e.property.value : this._core.current()) + i,
 						clones = this._core.clones().length,
@@ -1929,7 +1929,7 @@
 					}
 
 					while (i++ < n) {
-						this.load(clones /fengwang-zipper/ 2 + this._core.relative(position));
+						this.load(clones / 2 + this._core.relative(position));
 						clones && $.each(this._core.clones(this._core.relative(position)), load);
 						position++;
 					}
@@ -1944,7 +1944,7 @@
 		this._core.$element.on(this._handlers);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Default options.
 	 * @public
 	 */
@@ -1953,7 +1953,7 @@
 		lazyLoadEager: 0
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Loads all resources of an item at the specified position.
 	 * @param {Number} position - The absolute position of the item.
 	 * @protected
@@ -1997,7 +1997,7 @@
 		this._loaded.push($item.get(0));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Destroys the plugin.
 	 * @public
 	 */
@@ -2016,7 +2016,7 @@
 
 })(window.Zepto || window.jQuery, window, document);
 
-/fengwang-zipper/**
+/**
  * AutoHeight Plugin
  * @version 2.3.4
  * @author Bartosz Wojciechowski
@@ -2025,13 +2025,13 @@
  */
 ;(function($, window, document, undefined) {
 
-	/fengwang-zipper/**
+	/**
 	 * Creates the auto height plugin.
 	 * @class The Auto Height Plugin
 	 * @param {Owl} carousel - The Owl Carousel
 	 */
 	var AutoHeight = function(carousel) {
-		/fengwang-zipper/**
+		/**
 		 * Reference to the core.
 		 * @protected
 		 * @type {Owl}
@@ -2040,7 +2040,7 @@
 
 		this._previousHeight = null;
 
-		/fengwang-zipper/**
+		/**
 		 * All event handlers.
 		 * @protected
 		 * @type {Object}
@@ -2097,7 +2097,7 @@
 
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Default options.
 	 * @public
 	 */
@@ -2106,7 +2106,7 @@
 		autoHeightClass: 'owl-height'
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Updates the view.
 	 */
 	AutoHeight.prototype.update = function() {
@@ -2149,7 +2149,7 @@
 
 })(window.Zepto || window.jQuery, window, document);
 
-/fengwang-zipper/**
+/**
  * Video Plugin
  * @version 2.3.4
  * @author Bartosz Wojciechowski
@@ -2158,34 +2158,34 @@
  */
 ;(function($, window, document, undefined) {
 
-	/fengwang-zipper/**
+	/**
 	 * Creates the video plugin.
 	 * @class The Video Plugin
 	 * @param {Owl} carousel - The Owl Carousel
 	 */
 	var Video = function(carousel) {
-		/fengwang-zipper/**
+		/**
 		 * Reference to the core.
 		 * @protected
 		 * @type {Owl}
 		 */
 		this._core = carousel;
 
-		/fengwang-zipper/**
+		/**
 		 * Cache all video URLs.
 		 * @protected
 		 * @type {Object}
 		 */
 		this._videos = {};
 
-		/fengwang-zipper/**
+		/**
 		 * Current playing item.
 		 * @protected
 		 * @type {jQuery}
 		 */
 		this._playing = null;
 
-		/fengwang-zipper/**
+		/**
 		 * All event handlers.
 		 * @todo The cloned content removale is too late
 		 * @protected
@@ -2237,7 +2237,7 @@
 		}, this));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Default options.
 	 * @public
 	 */
@@ -2247,7 +2247,7 @@
 		videoWidth: false
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets the video ID and the type (YouTube/Vimeo/vzaar only).
 	 * @protected
 	 * @param {jQuery} target - The target containing the video data.
@@ -2270,7 +2270,7 @@
 
 		if (url) {
 
-			/fengwang-zipper/*
+			/*
 					Parses the id's out of the following urls (and probably more):
 					https://www.youtube.com/watch?v=:id
 					https://youtu.be/:id
@@ -2282,7 +2282,7 @@
 					Visual example: https://regexper.com/#(http%3A%7Chttps%3A%7C)%5C%2F%5C%2F(player.%7Cwww.%7Capp.)%3F(vimeo%5C.com%7Cyoutu(be%5C.com%7C%5C.be%7Cbe%5C.googleapis%5C.com)%7Cvzaar%5C.com)%5C%2F(video%5C%2F%7Cvideos%5C%2F%7Cembed%5C%2F%7Cchannels%5C%2F.%2B%5C%2F%7Cgroups%5C%2F.%2B%5C%2F%7Cwatch%5C%3Fv%3D%7Cv%5C%2F)%3F(%5BA-Za-z0-9._%25-%5D*)(%5C%26%5CS%2B)%3F
 			*/
 
-			id = url.match(/fengwang-zipper/(http:|https:|)\/\/(player.|www.|app.)?(vimeo\.com|youtu(be\.com|\.be|be\.googleapis\.com|be\-nocookie\.com)|vzaar\.com)\/(video\/|videos\/|embed\/|channels\/.+\/|groups\/.+\/|watch\?v=|v\/)?([A-Za-z0-9._%-]*)(\&\S+)?/);
+			id = url.match(/(http:|https:|)\/\/(player.|www.|app.)?(vimeo\.com|youtu(be\.com|\.be|be\.googleapis\.com|be\-nocookie\.com)|vzaar\.com)\/(video\/|videos\/|embed\/|channels\/.+\/|groups\/.+\/|watch\?v=|v\/)?([A-Za-z0-9._%-]*)(\&\S+)?/);
 
 			if (id[3].indexOf('youtu') > -1) {
 				type = 'youtube';
@@ -2310,7 +2310,7 @@
 		this.thumbnail(target, this._videos[url]);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Creates video thumbnail.
 	 * @protected
 	 * @param {jQuery} target - The target containing the video data.
@@ -2363,7 +2363,7 @@
 		}
 
 		if (video.type === 'youtube') {
-			path = "//img.youtube.com/vi/" + video.id + "/fengwang-zipper/hqdefault.jpg";
+			path = "//img.youtube.com/vi/" + video.id + "/hqdefault.jpg";
 			create(path);
 		} else if (video.type === 'vimeo') {
 			$.ajax({
@@ -2390,7 +2390,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Stops the current video.
 	 * @public
 	 */
@@ -2403,7 +2403,7 @@
 		this._core.trigger('stopped', null, 'video');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Starts the current video.
 	 * @public
 	 * @param {Event} event - The event arguments.
@@ -2436,15 +2436,15 @@
 		} else if (video.type === 'vimeo') {
 			html.attr( 'src', '//player.vimeo.com/video/' + video.id + '?autoplay=1' );
 		} else if (video.type === 'vzaar') {
-			html.attr( 'src', '//view.vzaar.com/' + video.id + '/fengwang-zipper/player?autoplay=true' );
+			html.attr( 'src', '//view.vzaar.com/' + video.id + '/player?autoplay=true' );
 		}
 
-		iframe = $(html).wrap( '<div class="owl-video-frame" /fengwang-zipper/>' ).insertAfter(item.find('.owl-video'));
+		iframe = $(html).wrap( '<div class="owl-video-frame" />' ).insertAfter(item.find('.owl-video'));
 
 		this._playing = item.addClass('owl-video-playing');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Checks whether an video is currently in full screen mode or not.
 	 * @todo Bad style because looks like a readonly method but changes members.
 	 * @protected
@@ -2457,7 +2457,7 @@
 		return element && $(element).parent().hasClass('owl-video-frame');
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Destroys the plugin.
 	 */
 	Video.prototype.destroy = function() {
@@ -2477,7 +2477,7 @@
 
 })(window.Zepto || window.jQuery, window, document);
 
-/fengwang-zipper/**
+/**
  * Animate Plugin
  * @version 2.3.4
  * @author Bartosz Wojciechowski
@@ -2486,7 +2486,7 @@
  */
 ;(function($, window, document, undefined) {
 
-	/fengwang-zipper/**
+	/**
 	 * Creates the animate plugin.
 	 * @class The Navigation Plugin
 	 * @param {Owl} scope - The Owl Carousel
@@ -2520,7 +2520,7 @@
 		this.core.$element.on(this.handlers);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Default options.
 	 * @public
 	 */
@@ -2529,7 +2529,7 @@
 		animateIn: false
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Toggles the animation classes whenever an translations starts.
 	 * @protected
 	 * @returns {Boolean|undefined}
@@ -2580,7 +2580,7 @@
 		this.core.onTransitionEnd();
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Destroys the plugin.
 	 * @public
 	 */
@@ -2599,7 +2599,7 @@
 
 })(window.Zepto || window.jQuery, window, document);
 
-/fengwang-zipper/**
+/**
  * Autoplay Plugin
  * @version 2.3.4
  * @author Bartosz Wojciechowski
@@ -2610,26 +2610,26 @@
  */
 ;(function($, window, document, undefined) {
 
-	/fengwang-zipper/**
+	/**
 	 * Creates the autoplay plugin.
 	 * @class The Autoplay Plugin
 	 * @param {Owl} scope - The Owl Carousel
 	 */
 	var Autoplay = function(carousel) {
-		/fengwang-zipper/**
+		/**
 		 * Reference to the core.
 		 * @protected
 		 * @type {Owl}
 		 */
 		this._core = carousel;
 
-		/fengwang-zipper/**
+		/**
 		 * The autoplay timeout id.
 		 * @type {Number}
 		 */
 		this._call = null;
 
-		/fengwang-zipper/**
+		/**
 		 * Depending on the state of the plugin, this variable contains either
 		 * the start time of the timer or the current timer value if it's
 		 * paused. Since we start in a paused state we initialize the timer
@@ -2638,19 +2638,19 @@
 		 */
 		this._time = 0;
 
-		/fengwang-zipper/**
+		/**
 		 * Stores the timeout currently used.
 		 * @type {Number}
 		 */
 		this._timeout = 0;
 
-		/fengwang-zipper/**
+		/**
 		 * Indicates whenever the autoplay is paused.
 		 * @type {Boolean}
 		 */
 		this._paused = true;
 
-		/fengwang-zipper/**
+		/**
 		 * All event handlers.
 		 * @protected
 		 * @type {Object}
@@ -2713,7 +2713,7 @@
 		this._core.options = $.extend({}, Autoplay.Defaults, this._core.options);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Default options.
 	 * @public
 	 */
@@ -2724,7 +2724,7 @@
 		autoplaySpeed: false
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Transition to the next slide and set a timeout for the next transition.
 	 * @private
 	 * @param {Number} [speed] - The animation speed for the animations.
@@ -2732,7 +2732,7 @@
 	Autoplay.prototype._next = function(speed) {
 		this._call = window.setTimeout(
 			$.proxy(this._next, this, speed),
-			this._timeout * (Math.round(this.read() /fengwang-zipper/ this._timeout) + 1) - this.read()
+			this._timeout * (Math.round(this.read() / this._timeout) + 1) - this.read()
 		);
 
 		if (this._core.is('interacting') || document.hidden) {
@@ -2741,7 +2741,7 @@
 		this._core.next(speed || this._core.settings.autoplaySpeed);
 	}
 
-	/fengwang-zipper/**
+	/**
 	 * Reads the current timer value when the timer is playing.
 	 * @public
 	 */
@@ -2749,7 +2749,7 @@
 		return new Date().getTime() - this._time;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Starts the autoplay.
 	 * @public
 	 * @param {Number} [timeout] - The interval before the next animation starts.
@@ -2784,7 +2784,7 @@
 		this._call = window.setTimeout($.proxy(this._next, this, speed), timeout - elapsed);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Stops the autoplay.
 	 * @public
 	 */
@@ -2799,7 +2799,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Pauses the autoplay.
 	 * @public
 	 */
@@ -2813,7 +2813,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Destroys the plugin.
 	 */
 	Autoplay.prototype.destroy = function() {
@@ -2833,7 +2833,7 @@
 
 })(window.Zepto || window.jQuery, window, document);
 
-/fengwang-zipper/**
+/**
  * Navigation Plugin
  * @version 2.3.4
  * @author Artus Kolanowski
@@ -2843,54 +2843,54 @@
 ;(function($, window, document, undefined) {
 	'use strict';
 
-	/fengwang-zipper/**
+	/**
 	 * Creates the navigation plugin.
 	 * @class The Navigation Plugin
 	 * @param {Owl} carousel - The Owl Carousel.
 	 */
 	var Navigation = function(carousel) {
-		/fengwang-zipper/**
+		/**
 		 * Reference to the core.
 		 * @protected
 		 * @type {Owl}
 		 */
 		this._core = carousel;
 
-		/fengwang-zipper/**
+		/**
 		 * Indicates whether the plugin is initialized or not.
 		 * @protected
 		 * @type {Boolean}
 		 */
 		this._initialized = false;
 
-		/fengwang-zipper/**
+		/**
 		 * The current paging indexes.
 		 * @protected
 		 * @type {Array}
 		 */
 		this._pages = [];
 
-		/fengwang-zipper/**
+		/**
 		 * All DOM elements of the user interface.
 		 * @protected
 		 * @type {Object}
 		 */
 		this._controls = {};
 
-		/fengwang-zipper/**
+		/**
 		 * Markup for an indicator.
 		 * @protected
 		 * @type {Array.<String>}
 		 */
 		this._templates = [];
 
-		/fengwang-zipper/**
+		/**
 		 * The carousel element.
 		 * @type {jQuery}
 		 */
 		this.$element = this._core.$element;
 
-		/fengwang-zipper/**
+		/**
 		 * Overridden methods of the carousel.
 		 * @protected
 		 * @type {Object}
@@ -2901,7 +2901,7 @@
 			to: this._core.to
 		};
 
-		/fengwang-zipper/**
+		/**
 		 * All event handlers.
 		 * @protected
 		 * @type {Object}
@@ -2955,7 +2955,7 @@
 		this.$element.on(this._handlers);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Default options.
 	 * @public
 	 * @todo Rename `slideBy` to `navBy`
@@ -2984,7 +2984,7 @@
 		dotsContainer: false
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Initializes the layout of the plugin and extends the carousel.
 	 * @protected
 	 */
@@ -3031,7 +3031,7 @@
 			this.to(index, settings.dotsSpeed);
 		}, this));
 
-		/fengwang-zipper/*$el.on('focusin', function() {
+		/*$el.on('focusin', function() {
 			$(document).off(".carousel");
 
 			$(document).on('keydown.carousel', function(e) {
@@ -3050,7 +3050,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Destroys the plugin.
 	 * @protected
 	 */
@@ -3076,13 +3076,13 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Updates the internal state.
 	 * @protected
 	 */
 	Navigation.prototype.update = function() {
 		var i, j, k,
-			lower = this._core.clones().length /fengwang-zipper/ 2,
+			lower = this._core.clones().length / 2,
 			upper = lower + this._core.items().length,
 			maximum = this._core.maximum(true),
 			settings = this._core.settings,
@@ -3112,7 +3112,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Draws the user interface.
 	 * @todo The option `dotsData` wont work.
 	 * @protected
@@ -3149,7 +3149,7 @@
 		}
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Extends event data.
 	 * @protected
 	 * @param {Event} event - The event object which gets thrown.
@@ -3165,7 +3165,7 @@
 		};
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets the current page position of the carousel.
 	 * @protected
 	 * @returns {Number}
@@ -3177,7 +3177,7 @@
 		}, this)).pop();
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Gets the current succesor/predecessor position.
 	 * @protected
 	 * @returns {Number}
@@ -3200,7 +3200,7 @@
 		return position;
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Slides to the next item or page.
 	 * @public
 	 * @param {Number} [speed=false] - The time in milliseconds for the transition.
@@ -3209,7 +3209,7 @@
 		$.proxy(this._overrides.to, this._core)(this.getPosition(true), speed);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Slides to the previous item or page.
 	 * @public
 	 * @param {Number} [speed=false] - The time in milliseconds for the transition.
@@ -3218,7 +3218,7 @@
 		$.proxy(this._overrides.to, this._core)(this.getPosition(false), speed);
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Slides to the specified item or page.
 	 * @public
 	 * @param {Number} position - The position of the item or page.
@@ -3240,7 +3240,7 @@
 
 })(window.Zepto || window.jQuery, window, document);
 
-/fengwang-zipper/**
+/**
  * Hash Plugin
  * @version 2.3.4
  * @author Artus Kolanowski
@@ -3250,33 +3250,33 @@
 ;(function($, window, document, undefined) {
 	'use strict';
 
-	/fengwang-zipper/**
+	/**
 	 * Creates the hash plugin.
 	 * @class The Hash Plugin
 	 * @param {Owl} carousel - The Owl Carousel
 	 */
 	var Hash = function(carousel) {
-		/fengwang-zipper/**
+		/**
 		 * Reference to the core.
 		 * @protected
 		 * @type {Owl}
 		 */
 		this._core = carousel;
 
-		/fengwang-zipper/**
+		/**
 		 * Hash index for the items.
 		 * @protected
 		 * @type {Object}
 		 */
 		this._hashes = {};
 
-		/fengwang-zipper/**
+		/**
 		 * The carousel element.
 		 * @type {jQuery}
 		 */
 		this.$element = this._core.$element;
 
-		/fengwang-zipper/**
+		/**
 		 * All event handlers.
 		 * @protected
 		 * @type {Object}
@@ -3334,7 +3334,7 @@
 		}, this));
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Default options.
 	 * @public
 	 */
@@ -3342,7 +3342,7 @@
 		URLhashListener: false
 	};
 
-	/fengwang-zipper/**
+	/**
 	 * Destroys the plugin.
 	 * @public
 	 */
@@ -3363,7 +3363,7 @@
 
 })(window.Zepto || window.jQuery, window, document);
 
-/fengwang-zipper/**
+/**
  * Support Plugin
  *
  * @version 2.3.4
@@ -3428,19 +3428,19 @@
 	}
 
 	if (tests.csstransitions()) {
-		/fengwang-zipper/* jshint -W053 */
+		/* jshint -W053 */
 		$.support.transition = new String(prefixed('transition'))
 		$.support.transition.end = events.transition.end[ $.support.transition ];
 	}
 
 	if (tests.cssanimations()) {
-		/fengwang-zipper/* jshint -W053 */
+		/* jshint -W053 */
 		$.support.animation = new String(prefixed('animation'))
 		$.support.animation.end = events.animation.end[ $.support.animation ];
 	}
 
 	if (tests.csstransforms()) {
-		/fengwang-zipper/* jshint -W053 */
+		/* jshint -W053 */
 		$.support.transform = new String(prefixed('transform'));
 		$.support.transform3d = tests.csstransforms3d();
 	}

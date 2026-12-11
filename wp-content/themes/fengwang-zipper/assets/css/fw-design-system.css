@@ -6,34 +6,34 @@
    原则：只改视觉，不改页面正文 HTML；不动详情页热区尺寸与定位。
    ============================================================ */
 
-/fengwang-zipper/* ---------- 1. 设计 token ---------- */
+/* ---------- 1. 设计 token ---------- */
 :root {
-	/fengwang-zipper/* 纸张与线条 */
+	/* 纸张与线条 */
 	--fw-canvas: #ffffff;
 	--fw-mist: #f4f6f9;
 	--fw-mist-deep: #edf1f6;
 	--fw-line: #e3e8ef;
 	--fw-line-strong: #cfd8e3;
 
-	/fengwang-zipper/* 字色 */
+	/* 字色 */
 	--fw-ink: #0b2341;
 	--fw-ink-soft: #16324f;
 	--fw-body: #4c5c72;
 	--fw-muted: #8a97a8;
 
-	/fengwang-zipper/* 信号色（黄只做块面，不做文字） */
+	/* 信号色（黄只做块面，不做文字） */
 	--fw-accent: #ffc91a;
 	--fw-accent-deep: #e8b100;
 	--fw-accent-tint: #fff6d6;
 	--fw-on-accent: #0b2341;
 
-	/fengwang-zipper/* 深色 */
+	/* 深色 */
 	--fw-dark: #071a31;
 	--fw-dark-surface: #102a4a;
 	--fw-on-dark: #ffffff;
 	--fw-on-dark-soft: #b9c6d6;
 
-	/fengwang-zipper/* 圆角 /fengwang-zipper/ 阴影 */
+	/* 圆角 / 阴影 */
 	--fw-r-xs: 4px;
 	--fw-r-sm: 6px;
 	--fw-r-md: 8px;
@@ -42,11 +42,11 @@
 	--fw-shadow-2: 0 10px 26px rgba(11, 35, 65, 0.08);
 	--fw-shadow-3: 0 18px 40px rgba(11, 35, 65, 0.12);
 
-	/fengwang-zipper/* 字体 */
+	/* 字体 */
 	--fw-font: Inter, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
 	--fw-mono: "Roboto Mono", Consolas, "SFMono-Regular", Menlo, monospace;
 
-	/fengwang-zipper/* 间距 */
+	/* 间距 */
 	--fw-space-1: 8px;
 	--fw-space-2: 16px;
 	--fw-space-3: 24px;
@@ -54,7 +54,7 @@
 	--fw-space-6: 48px;
 	--fw-space-8: 80px;
 
-	/fengwang-zipper/* 把主题现有变量接到新体系：旧的 --font-color(#888) 在 13px 下对比度不足 */
+	/* 把主题现有变量接到新体系：旧的 --font-color(#888) 在 13px 下对比度不足 */
 	--font-color: var(--fw-body);
 	--heading-color: var(--fw-ink);
 	--bg-grey: var(--fw-mist);
@@ -62,7 +62,7 @@
 	--footer-bg: var(--fw-ink);
 }
 
-/fengwang-zipper/* ---------- 2. 基础排版 ---------- */
+/* ---------- 2. 基础排版 ---------- */
 body {
 	font-family: var(--fw-font);
 	color: var(--fw-body);
@@ -95,13 +95,13 @@ a:hover {
 	color: var(--fw-ink-soft);
 }
 
-/fengwang-zipper/* 主题全局 a:hover{opacity:.8} 会把文字和图片一起变淡，这里统一收回 */
+/* 主题全局 a:hover{opacity:.8} 会把文字和图片一起变淡，这里统一收回 */
 a:hover,
 a:focus {
 	opacity: 1;
 }
 
-/fengwang-zipper/* ---------- 3. 区块标题 ---------- */
+/* ---------- 3. 区块标题 ---------- */
 .header-section {
 	margin-bottom: var(--fw-space-4);
 }
@@ -114,7 +114,7 @@ a:focus {
 	color: var(--fw-ink);
 }
 
-/fengwang-zipper/* 眉首标签：12px 灰字 + 左侧黄条，去掉右边那条 */
+/* 眉首标签：12px 灰字 + 左侧黄条，去掉右边那条 */
 .title-subhny {
 	display: inline-block;
 	position: relative;
@@ -143,7 +143,7 @@ a:focus {
 	display: none !important;
 }
 
-/fengwang-zipper/* ---------- 4. 按钮 ---------- */
+/* ---------- 4. 按钮 ---------- */
 .btn {
 	border-radius: var(--fw-r-md);
 	font-family: var(--fw-font);
@@ -163,7 +163,7 @@ a:focus {
 	text-decoration: none;
 }
 
-/fengwang-zipper/* 卡片里那行 <br> 会把箭头顶到第二行，去掉换行让图标跟在字后面 */
+/* 卡片里那行 <br> 会把箭头顶到第二行，去掉换行让图标跟在字后面 */
 .btn-style br {
 	display: none;
 }
@@ -190,7 +190,7 @@ a:focus {
 	box-shadow: none;
 }
 
-/fengwang-zipper/* 深色版：深蓝底白字 */
+/* 深色版：深蓝底白字 */
 .btn-navy {
 	background-color: var(--fw-ink);
 	border: 1px solid var(--fw-ink);
@@ -204,7 +204,7 @@ a:focus {
 	color: var(--fw-on-dark) !important;
 }
 
-/fengwang-zipper/* 次按钮：描边 */
+/* 次按钮：描边 */
 .btn-ghost {
 	background: transparent;
 	border: 1px solid var(--fw-line-strong);
@@ -217,7 +217,7 @@ a:focus {
 	border-color: var(--fw-ink);
 }
 
-/fengwang-zipper/* 键盘聚焦：黄外环 */
+/* 键盘聚焦：黄外环 */
 .btn:focus-visible,
 a:focus-visible,
 button:focus-visible {
@@ -225,7 +225,7 @@ button:focus-visible {
 	outline-offset: 2px;
 }
 
-/fengwang-zipper/* ---------- 5. 产品卡 ---------- */
+/* ---------- 5. 产品卡 ---------- */
 .product-card {
 	background: var(--fw-canvas);
 	border: 1px solid var(--fw-line);
@@ -290,7 +290,7 @@ button:focus-visible {
 	color: var(--fw-ink);
 }
 
-/fengwang-zipper/* ---------- 6. 首页类目卡（上图下白名条） ---------- */
+/* ---------- 6. 首页类目卡（上图下白名条） ---------- */
 .w3l-categories .col-lg-3,
 .w3l-categories .col-md-6,
 .w3l-categories .col-sm-12 {
@@ -328,7 +328,7 @@ button:focus-visible {
 	border-top-color: var(--fw-accent);
 }
 
-/fengwang-zipper/* ---------- 7. 文案区块：卖点卡 /fengwang-zipper/ 清单 /fengwang-zipper/ 询价面板 /fengwang-zipper/ 步骤 /fengwang-zipper/ 承诺 ---------- */
+/* ---------- 7. 文案区块：卖点卡 / 清单 / 询价面板 / 步骤 / 承诺 ---------- */
 .fw-copy-section {
 	padding: 10px 0 var(--fw-space-8);
 }
@@ -407,7 +407,7 @@ button:focus-visible {
 	color: var(--fw-on-accent) !important;
 }
 
-/fengwang-zipper/* 五步流程 */
+/* 五步流程 */
 .fw-steps {
 	background: var(--fw-mist);
 }
@@ -459,9 +459,9 @@ button:focus-visible {
 	font-size: 12px;
 }
 
-/fengwang-zipper/* 产品卡缩略图统一比例，避免同一行卡片高低不齐 */
+/* 产品卡缩略图统一比例，避免同一行卡片高低不齐 */
 .product-card .product-thumb {
-	aspect-ratio: 4 /fengwang-zipper/ 3;
+	aspect-ratio: 4 / 3;
 	overflow: hidden;
 }
 
@@ -492,7 +492,7 @@ button:focus-visible {
 	color: var(--fw-body);
 }
 
-/fengwang-zipper/* 承诺条 */
+/* 承诺条 */
 .fw-promise {
 	padding: 22px 22px 24px;
 	background: var(--fw-mist);
@@ -519,7 +519,7 @@ button:focus-visible {
 	color: var(--fw-body);
 }
 
-/fengwang-zipper/* ---------- 8. 产品中心总览页 ---------- */
+/* ---------- 8. 产品中心总览页 ---------- */
 .fw-cat-card {
 	border: 1px solid var(--fw-line);
 	border-radius: var(--fw-r-sm);
@@ -577,7 +577,7 @@ button:focus-visible {
 	color: var(--fw-on-dark);
 }
 
-/fengwang-zipper/* ---------- 9. 表格 /fengwang-zipper/ 表单 ---------- */
+/* ---------- 9. 表格 / 表单 ---------- */
 table {
 	width: 100%;
 	border-collapse: collapse;
@@ -635,7 +635,7 @@ select:focus {
 	outline: none;
 }
 
-/fengwang-zipper/* ---------- 10. 页头 ---------- */
+/* ---------- 10. 页头 ---------- */
 #site-header .nav-link {
 	font-size: 16px;
 	font-weight: 500;
@@ -672,14 +672,14 @@ select:focus {
 	color: var(--fw-ink);
 }
 
-/fengwang-zipper/* ---------- 11. 内页横幅与面包屑 ---------- */
-/fengwang-zipper/* 默认横幅原来压 55% 深蓝，整片发灰；降到 22%，图片本色出来，白字仍可读 */
+/* ---------- 11. 内页横幅与面包屑 ---------- */
+/* 默认横幅原来压 55% 深蓝，整片发灰；降到 22%，图片本色出来，白字仍可读 */
 .inner-banner::before,
 .inner-banner:before {
 	background: rgba(11, 35, 65, 0.22);
 }
 
-/fengwang-zipper/* 四个产品分类页各自的内页横幅：只改这四页，其它内页仍用默认横幅 */
+/* 四个产品分类页各自的内页横幅：只改这四页，其它内页仍用默认横幅 */
 body.fw-page-nylon-zipper .inner-banner {
 	background-image: url("../images/factory/nylon-banner-1920x500.jpg") !important;
 }
@@ -704,7 +704,7 @@ body.fw-page-zipper-slider .inner-banner {
 	background-size: cover !important;
 }
 
-/fengwang-zipper/* 遮罩：深色图（金属/树脂）只留薄薄一层，暖色回得来；
+/* 遮罩：深色图（金属/树脂）只留薄薄一层，暖色回得来；
    亮色图（尼龙/拉头）用上深下清的渐变，只压住导航那一条，图身保持本色 */
 body.fw-page-metal-zipper .inner-banner:before,
 body.fw-page-metal-zipper .inner-banner::before,
@@ -718,7 +718,7 @@ body.fw-page-nylon-zipper .inner-banner::before {
 	background: transparent;
 }
 
-/fengwang-zipper/* 尼龙页不压暗，白字在亮黄底上就飘了，顶部未吸顶时改成深蓝字、换深色版 logo */
+/* 尼龙页不压暗，白字在亮黄底上就飘了，顶部未吸顶时改成深蓝字、换深色版 logo */
 body.fw-page-nylon-zipper #site-header:not(.nav-fixed) .nav-link,
 body.fw-page-nylon-zipper #site-header:not(.nav-fixed) .navbar-brand {
 	color: var(--fw-ink);
@@ -766,7 +766,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	text-decoration-color: var(--fw-accent);
 }
 
-/fengwang-zipper/* ---------- 12. 页脚 ---------- */
+/* ---------- 12. 页脚 ---------- */
 .footer-28 {
 	background: var(--fw-ink);
 	color: var(--fw-on-dark-soft);
@@ -805,7 +805,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	color: var(--fw-on-dark) !important;
 }
 
-/fengwang-zipper/* 订阅卡：白卡压在深蓝页脚上，卡内文字必须回到深色，否则白字压白底看不见 */
+/* 订阅卡：白卡压在深蓝页脚上，卡内文字必须回到深色，否则白字压白底看不见 */
 .w3l-forms-9 {
 	background: var(--fw-canvas);
 	border: 1px solid var(--fw-line);
@@ -857,7 +857,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	color: var(--fw-on-accent);
 }
 
-/fengwang-zipper/* 社交圆按钮：原来白圆 + 白图标（图标看不见），改成透明描边圆 */
+/* 社交圆按钮：原来白圆 + 白图标（图标看不见），改成透明描边圆 */
 .footer-28 ul.social-icons li a {
 	display: inline-block;
 	text-decoration: none;
@@ -883,7 +883,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	color: var(--fw-on-accent) !important;
 }
 
-/fengwang-zipper/* 版权条：去掉内嵌深色块，改成一条分隔线 */
+/* 版权条：去掉内嵌深色块，改成一条分隔线 */
 .footer-28 .midd-footer-28 {
 	background: transparent;
 	border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -953,7 +953,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	color: var(--fw-on-dark-soft) !important;
 }
 
-/fengwang-zipper/* ---------- 13. 工厂数字带 ---------- */
+/* ---------- 13. 工厂数字带 ---------- */
 .w3l-stats .stats_info p.counter {
 	font-family: var(--fw-mono);
 	font-size: 56px;
@@ -978,7 +978,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	border-radius: 0;
 }
 
-/fengwang-zipper/* ---------- 14. 详情页：画廊与 FAQ ---------- */
+/* ---------- 14. 详情页：画廊与 FAQ ---------- */
 .pd-main,
 .pd-thumb,
 .pd-desc-img {
@@ -1016,7 +1016,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	color: var(--fw-body);
 }
 
-/fengwang-zipper/* 首屏 CTA：模板把 banner 里所有 <p> 都 display:none 了，连带把按钮藏掉，这里只放出最后一段 */
+/* 首屏 CTA：模板把 banner 里所有 <p> 都 display:none 了，连带把按钮藏掉，这里只放出最后一段 */
 .w3l-main-slider .banner-info-bg > p:last-of-type {
 	display: block !important;
 	margin-top: 28px !important;
@@ -1040,7 +1040,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	color: var(--fw-on-accent);
 }
 
-/fengwang-zipper/* 悬浮询盘：原来是一张橙色位图压在中线，改成右下角一枚深蓝胶囊 */
+/* 悬浮询盘：原来是一张橙色位图压在中线，改成右下角一枚深蓝胶囊 */
 .fw-float-cta {
 	left: auto !important;
 	right: 24px !important;
@@ -1102,7 +1102,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	}
 }
 
-/fengwang-zipper/* ---------- 15. 响应式 ---------- */
+/* ---------- 15. 响应式 ---------- */
 @media (max-width: 991.98px) {
 	.title-w3l {
 		font-size: 28px !important;
@@ -1140,7 +1140,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	}
 }
 
-/fengwang-zipper/* 表格在窄屏不横向溢出：转成两列堆叠 */
+/* 表格在窄屏不横向溢出：转成两列堆叠 */
 @media (max-width: 575.98px) {
 	table {
 		font-size: 13px;
@@ -1152,9 +1152,9 @@ body.fw-page-zipper-slider .inner-banner::before {
 	}
 }
 
-/fengwang-zipper/* ---------- 16. 首页专区修正 ---------- */
+/* ---------- 16. 首页专区修正 ---------- */
 
-/fengwang-zipper/* 首屏：标题降一档、眉首改白字 + 黄条（黄不再做小字） */
+/* 首屏：标题降一档、眉首改白字 + 黄条（黄不再做小字） */
 .w3l-main-slider .banner-info-bg h5 {
 	max-width: 760px;
 	font-size: 40px;
@@ -1189,7 +1189,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	min-height: 46px;
 }
 
-/fengwang-zipper/* 首屏右下黄条：白字改深蓝字（白字压在 #FFC91A 上只有 1.8:1） */
+/* 首屏右下黄条：白字改深蓝字（白字压在 #FFC91A 上只有 1.8:1） */
 .w3l-industry-address .one-address .content p {
 	margin-bottom: 4px;
 	font-size: 12px;
@@ -1211,7 +1211,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	text-decoration: none;
 }
 
-/fengwang-zipper/* 首屏右侧信息条：主题缺 FontAwesome 字体，圆形图标显示为空圈，直接去掉，让文字对齐 */
+/* 首屏右侧信息条：主题缺 FontAwesome 字体，圆形图标显示为空圈，直接去掉，让文字对齐 */
 .w3l-industry-address .one-address .ad-icon {
 	display: none;
 }
@@ -1221,7 +1221,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	padding: 34px 36px;
 }
 
-/fengwang-zipper/* 正文小清单：补回黄色方块标记 */
+/* 正文小清单：补回黄色方块标记 */
 .w3l-right-book {
 	margin: 0;
 	padding: 0;
@@ -1247,7 +1247,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	background: var(--fw-accent);
 }
 
-/fengwang-zipper/* 首页服务六卡：橙色强调统一回黄 + 深蓝，降圆角去重影 */
+/* 首页服务六卡：橙色强调统一回黄 + 深蓝，降圆角去重影 */
 .fw-svc .svc-eyebrow {
 	color: var(--fw-muted);
 	font-size: 12px;
@@ -1284,7 +1284,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 }
 
 .fw-svc .svc-card {
-	aspect-ratio: 4 /fengwang-zipper/ 3.8;
+	aspect-ratio: 4 / 3.8;
 	border: 1px solid var(--fw-line);
 	border-radius: var(--fw-r-sm);
 	box-shadow: none;
@@ -1345,7 +1345,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	background: var(--fw-ink);
 }
 
-/fengwang-zipper/* 联系区块：白卡压深蓝，去掉 8px 圆角与散阴影 */
+/* 联系区块：白卡压深蓝，去掉 8px 圆角与散阴影 */
 .w3l-content-mid .welcome-left {
 	padding: 36px 34px;
 	background: var(--fw-canvas);
@@ -1355,7 +1355,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	box-shadow: var(--fw-shadow-2);
 }
 
-/fengwang-zipper/* 行业动态三卡：描边卡片、日期做小字、管理员名去黄 */
+/* 行业动态三卡：描边卡片、日期做小字、管理员名去黄 */
 .w3l-text-11 .card {
 	background: var(--fw-canvas);
 	border: 1px solid var(--fw-line);
@@ -1371,7 +1371,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 }
 
 .w3l-text-11 .card-img-bottom {
-	aspect-ratio: 4 /fengwang-zipper/ 3;
+	aspect-ratio: 4 / 3;
 	object-fit: cover;
 	border-radius: 0;
 }
@@ -1410,7 +1410,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	color: var(--fw-body);
 }
 
-/fengwang-zipper/* 工厂概况深色带：标题反白 */
+/* 工厂概况深色带：标题反白 */
 .w3l-stats .title-w3l.two {
 	color: var(--fw-on-dark);
 }
@@ -1419,7 +1419,7 @@ body.fw-page-zipper-slider .inner-banner::before {
 	color: var(--fw-on-dark-soft);
 }
 
-/fengwang-zipper/* 数字区：号码、标签、正文对齐 */
+/* 数字区：号码、标签、正文对齐 */
 .w3l-stats .stats_info {
 	padding: 18px 8px 22px;
 }
@@ -1430,16 +1430,16 @@ body.fw-page-zipper-slider .inner-banner::before {
 	color: var(--fw-body);
 }
 
-/fengwang-zipper/* 客户评价卡 */
+/* 客户评价卡 */
 .w3l-testimonials .card {
 	border: 1px solid var(--fw-line);
 	border-radius: var(--fw-r-sm);
 	box-shadow: none;
 }
 
-/fengwang-zipper/* 首屏类目卡图片统一 4:3，避免手机上整块图拉成一米长 */
+/* 首屏类目卡图片统一 4:3，避免手机上整块图拉成一米长 */
 .w3l-categories .category-thumb {
-	aspect-ratio: 4 /fengwang-zipper/ 3;
+	aspect-ratio: 4 / 3;
 	overflow: hidden;
 }
 
@@ -1450,11 +1450,11 @@ body.fw-page-zipper-slider .inner-banner::before {
 	display: block;
 }
 
-/fengwang-zipper/* 桌面端把类目图竖向拉高：单卡仍是一行四张，但图片从 4:3 变成接近方形，
+/* 桌面端把类目图竖向拉高：单卡仍是一行四张，但图片从 4:3 变成接近方形，
    可视面积放大约 45%，名称条同步加大 */
 @media (min-width: 992px) {
 	.w3l-categories .category-thumb {
-		aspect-ratio: 1 /fengwang-zipper/ 1;
+		aspect-ratio: 1 / 1;
 	}
 
 	.w3l-categories .category-label {
@@ -1463,13 +1463,13 @@ body.fw-page-zipper-slider .inner-banner::before {
 	}
 }
 
-/fengwang-zipper/* 触屏与窄屏：关闭背景固定，避免 iOS 与安卓滚动抖动 */
+/* 触屏与窄屏：关闭背景固定，避免 iOS 与安卓滚动抖动 */
 @media (max-width: 991.98px) {
 	.w3l-content-mid {
 		background-attachment: scroll;
 	}
 
-	/fengwang-zipper/* 首屏信息条原来是绝对定位叠在图上，手机上会溢出并把首屏压扁，改成正常文档流 */
+	/* 首屏信息条原来是绝对定位叠在图上，手机上会溢出并把首屏压扁，改成正常文档流 */
 	.w3l-industry-address {
 		position: static;
 		display: block;
