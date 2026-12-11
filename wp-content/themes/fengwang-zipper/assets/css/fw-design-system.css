@@ -1,0 +1,1527 @@
+/* ============================================================
+   丰旺拉链 · 设计系统层（fw-design-system.css）
+   版本：v1 · 2026-11-27
+   依据：主题根目录 DESIGN.md
+   入队位置：style-starter.css → style.css → fw-service.css → 本文件
+   原则：只改视觉，不改页面正文 HTML；不动详情页热区尺寸与定位。
+   ============================================================ */
+
+/* ---------- 1. 设计 token ---------- */
+:root {
+	/* 纸张与线条 */
+	--fw-canvas: #ffffff;
+	--fw-mist: #f4f6f9;
+	--fw-mist-deep: #edf1f6;
+	--fw-line: #e3e8ef;
+	--fw-line-strong: #cfd8e3;
+
+	/* 字色 */
+	--fw-ink: #0b2341;
+	--fw-ink-soft: #16324f;
+	--fw-body: #4c5c72;
+	--fw-muted: #8a97a8;
+
+	/* 信号色（黄只做块面，不做文字） */
+	--fw-accent: #ffc91a;
+	--fw-accent-deep: #e8b100;
+	--fw-accent-tint: #fff6d6;
+	--fw-on-accent: #0b2341;
+
+	/* 深色 */
+	--fw-dark: #071a31;
+	--fw-dark-surface: #102a4a;
+	--fw-on-dark: #ffffff;
+	--fw-on-dark-soft: #b9c6d6;
+
+	/* 圆角 / 阴影 */
+	--fw-r-xs: 4px;
+	--fw-r-sm: 6px;
+	--fw-r-md: 8px;
+	--fw-r-pill: 999px;
+	--fw-shadow-1: 0 1px 2px rgba(11, 35, 65, 0.05);
+	--fw-shadow-2: 0 10px 26px rgba(11, 35, 65, 0.08);
+	--fw-shadow-3: 0 18px 40px rgba(11, 35, 65, 0.12);
+
+	/* 字体 */
+	--fw-font: Inter, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+	--fw-mono: "Roboto Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+
+	/* 间距 */
+	--fw-space-1: 8px;
+	--fw-space-2: 16px;
+	--fw-space-3: 24px;
+	--fw-space-4: 32px;
+	--fw-space-6: 48px;
+	--fw-space-8: 80px;
+
+	/* 把主题现有变量接到新体系：旧的 --font-color(#888) 在 13px 下对比度不足 */
+	--font-color: var(--fw-body);
+	--heading-color: var(--fw-ink);
+	--bg-grey: var(--fw-mist);
+	--border-color-light: var(--fw-line);
+	--footer-bg: var(--fw-ink);
+}
+
+/* ---------- 2. 基础排版 ---------- */
+body {
+	font-family: var(--fw-font);
+	color: var(--fw-body);
+	font-size: 16px;
+	line-height: 1.75;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	border-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: var(--fw-ink);
+	font-family: var(--fw-font);
+}
+
+p {
+	color: inherit;
+}
+
+a {
+	color: var(--fw-ink);
+}
+
+a:hover {
+	color: var(--fw-ink-soft);
+}
+
+/* 主题全局 a:hover{opacity:.8} 会把文字和图片一起变淡，这里统一收回 */
+a:hover,
+a:focus {
+	opacity: 1;
+}
+
+/* ---------- 3. 区块标题 ---------- */
+.header-section {
+	margin-bottom: var(--fw-space-4);
+}
+
+.title-w3l {
+	font-size: 34px !important;
+	line-height: 1.25 !important;
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	color: var(--fw-ink);
+}
+
+/* 眉首标签：12px 灰字 + 左侧黄条，去掉右边那条 */
+.title-subhny {
+	display: inline-block;
+	position: relative;
+	padding: 0 0 0 34px;
+	font-size: 12px !important;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--fw-muted);
+}
+
+.title-subhny::before {
+	position: absolute;
+	content: "";
+	left: 0;
+	top: 50%;
+	width: 24px;
+	height: 3px;
+	margin-top: -1.5px;
+	background: var(--fw-accent);
+	border-radius: 0;
+}
+
+.title-subhny::after {
+	display: none !important;
+}
+
+/* ---------- 4. 按钮 ---------- */
+.btn {
+	border-radius: var(--fw-r-md);
+	font-family: var(--fw-font);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-style {
+	display: inline-block;
+	padding: 11px 24px;
+	min-height: 46px;
+	font-size: 15px;
+	line-height: 1.5;
+	border-radius: var(--fw-r-md);
+	box-shadow: none;
+	text-decoration: none;
+}
+
+/* 卡片里那行 <br> 会把箭头顶到第二行，去掉换行让图标跟在字后面 */
+.btn-style br {
+	display: none;
+}
+
+.btn-style .fa-arrow-right,
+.btn-style .fa-arrow-right::before {
+	margin-left: 6px;
+	font-size: 13px;
+}
+
+.btn-primary {
+	background-color: var(--fw-accent);
+	border: 1px solid var(--fw-accent-deep);
+	color: var(--fw-on-accent) !important;
+	box-shadow: none;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+	background-color: var(--fw-accent-deep) !important;
+	border-color: var(--fw-accent-deep) !important;
+	color: var(--fw-on-accent) !important;
+	box-shadow: none;
+}
+
+/* 深色版：深蓝底白字 */
+.btn-navy {
+	background-color: var(--fw-ink);
+	border: 1px solid var(--fw-ink);
+	color: var(--fw-on-dark) !important;
+}
+
+.btn-navy:hover,
+.btn-navy:focus {
+	background-color: var(--fw-ink-soft);
+	border-color: var(--fw-ink-soft);
+	color: var(--fw-on-dark) !important;
+}
+
+/* 次按钮：描边 */
+.btn-ghost {
+	background: transparent;
+	border: 1px solid var(--fw-line-strong);
+	color: var(--fw-ink) !important;
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus {
+	background: var(--fw-mist);
+	border-color: var(--fw-ink);
+}
+
+/* 键盘聚焦：黄外环 */
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--fw-accent);
+	outline-offset: 2px;
+}
+
+/* ---------- 5. 产品卡 ---------- */
+.product-card {
+	background: var(--fw-canvas);
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-sm);
+	box-shadow: none;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.product-card:hover {
+	transform: translateY(-2px);
+	border-color: var(--fw-line-strong);
+	box-shadow: var(--fw-shadow-2);
+}
+
+.product-thumb {
+	background: var(--fw-mist);
+	border-bottom: 1px solid var(--fw-line);
+}
+
+.product-body {
+	padding: 20px 20px 22px;
+}
+
+.product-body h4 {
+	margin-bottom: 8px;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+.product-body h4 a {
+	color: var(--fw-ink);
+	text-decoration: none;
+}
+
+.product-body h4 a:hover {
+	color: var(--fw-ink);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+	text-decoration-color: var(--fw-accent);
+}
+
+.product-body p {
+	font-size: 14px;
+	line-height: 1.75;
+	color: var(--fw-body);
+}
+
+.product-tags {
+	margin-bottom: 14px;
+}
+
+.product-tags span {
+	padding: 3px 10px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	background: var(--fw-mist);
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-pill);
+	color: var(--fw-ink);
+}
+
+/* ---------- 6. 首页类目卡（上图下白名条） ---------- */
+.w3l-categories .col-lg-3,
+.w3l-categories .col-md-6,
+.w3l-categories .col-sm-12 {
+	background: var(--fw-canvas);
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-sm);
+	box-shadow: none !important;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.w3l-categories .col-lg-3:hover,
+.w3l-categories .col-md-6:hover,
+.w3l-categories .col-sm-12:hover {
+	transform: translateY(-2px);
+	border-color: var(--fw-line-strong);
+	box-shadow: var(--fw-shadow-2) !important;
+}
+
+.w3l-categories .category-thumb {
+	background: var(--fw-mist);
+}
+
+.w3l-categories .category-label {
+	padding: 16px 10px;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--fw-ink);
+	border-top: 1px solid var(--fw-line);
+}
+
+.w3l-categories .col-lg-3:hover .category-label,
+.w3l-categories .col-md-6:hover .category-label,
+.w3l-categories .col-sm-12:hover .category-label {
+	color: var(--fw-ink);
+	border-top-color: var(--fw-accent);
+}
+
+/* ---------- 7. 文案区块：卖点卡 / 清单 / 询价面板 / 步骤 / 承诺 ---------- */
+.fw-copy-section {
+	padding: 10px 0 var(--fw-space-8);
+}
+
+.fw-copy-card {
+	padding: 26px 24px;
+	background: var(--fw-mist);
+	border: 1px solid var(--fw-line);
+	border-top: 3px solid var(--fw-accent);
+	border-radius: var(--fw-r-sm);
+}
+
+.fw-copy-card h4 {
+	margin-bottom: 12px;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.45;
+	color: var(--fw-ink);
+}
+
+.fw-copy-card p {
+	font-size: 15px;
+	line-height: 1.9;
+	color: var(--fw-body);
+}
+
+.fw-copy-list {
+	margin: 18px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fw-copy-list li {
+	position: relative;
+	margin-bottom: 12px;
+	padding-left: 26px;
+	font-size: 15px;
+	line-height: 1.85;
+	color: var(--fw-body);
+}
+
+.fw-copy-list li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.62em;
+	width: 8px;
+	height: 8px;
+	background: var(--fw-accent);
+	border-radius: 0;
+	font-weight: 400;
+	color: transparent;
+}
+
+.fw-copy-cta {
+	padding: 28px 26px;
+	background: var(--fw-ink);
+	border-radius: var(--fw-r-sm);
+}
+
+.fw-copy-cta h4 {
+	font-size: 19px;
+	font-weight: 600;
+	color: var(--fw-on-dark);
+}
+
+.fw-copy-cta p {
+	font-size: 15px;
+	line-height: 1.9;
+	color: var(--fw-on-dark-soft);
+}
+
+.fw-copy-cta .btn-primary {
+	background: var(--fw-accent) !important;
+	border-color: var(--fw-accent-deep) !important;
+	color: var(--fw-on-accent) !important;
+}
+
+/* 五步流程 */
+.fw-steps {
+	background: var(--fw-mist);
+}
+
+.fw-step {
+	padding: 24px 22px 26px;
+	background: var(--fw-canvas);
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-sm);
+	box-shadow: none;
+	transition: border-color 0.2s ease;
+}
+
+.fw-step:hover {
+	border-color: var(--fw-line-strong);
+}
+
+.fw-step-num {
+	display: inline-block;
+	padding-bottom: 6px;
+	font-family: var(--fw-mono);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--fw-ink);
+	border-bottom: 3px solid var(--fw-accent);
+}
+
+.fw-step h4 {
+	margin: 14px 0 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--fw-ink);
+}
+
+.fw-cat-card .fw-cat-body em {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-style: normal;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--fw-ink);
+}
+
+.fw-cat-card .fw-cat-body em .fa {
+	color: var(--fw-ink);
+	font-size: 12px;
+}
+
+/* 产品卡缩略图统一比例，避免同一行卡片高低不齐 */
+.product-card .product-thumb {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+}
+
+.product-card .product-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.fw-step-days {
+	margin-top: 10px;
+	padding: 3px 10px;
+	font-family: var(--fw-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: var(--fw-ink);
+	background: var(--fw-accent-tint);
+	border: 1px solid #f0dfa0;
+	border-radius: var(--fw-r-xs);
+}
+
+.fw-step p {
+	margin: 12px 0 0;
+	font-size: 15px;
+	line-height: 1.9;
+	color: var(--fw-body);
+}
+
+/* 承诺条 */
+.fw-promise {
+	padding: 22px 22px 24px;
+	background: var(--fw-mist);
+	border: 1px solid var(--fw-line);
+	border-left: 3px solid var(--fw-accent);
+	border-radius: var(--fw-r-sm);
+}
+
+.fw-promise > span {
+	font-size: 18px;
+	color: var(--fw-ink);
+}
+
+.fw-promise h4 {
+	margin: 10px 0 8px;
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--fw-ink);
+}
+
+.fw-promise p {
+	font-size: 14px;
+	line-height: 1.8;
+	color: var(--fw-body);
+}
+
+/* ---------- 8. 产品中心总览页 ---------- */
+.fw-cat-card {
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-sm);
+	box-shadow: none;
+}
+
+.fw-cat-card:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--fw-shadow-2);
+	border-color: var(--fw-line-strong);
+}
+
+.fw-cat-thumb {
+	background: var(--fw-mist);
+}
+
+.fw-cat-body h4 {
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--fw-ink);
+}
+
+.fw-cat-body span {
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	color: var(--fw-muted);
+}
+
+.fw-cat-body p {
+	font-size: 13px;
+	line-height: 1.7;
+	color: var(--fw-body);
+}
+
+.fw-pl-head {
+	border-bottom: 1px solid var(--fw-line);
+}
+
+.fw-pl-tab {
+	font-size: 13px;
+	color: var(--fw-body);
+	background: var(--fw-canvas);
+	border: 1px solid var(--fw-line-strong);
+	border-radius: var(--fw-r-md);
+}
+
+.fw-pl-tab:hover {
+	border-color: var(--fw-ink);
+	color: var(--fw-ink);
+}
+
+.fw-pl-tab.is-on {
+	background: var(--fw-ink);
+	border-color: var(--fw-ink);
+	color: var(--fw-on-dark);
+}
+
+/* ---------- 9. 表格 / 表单 ---------- */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--fw-body);
+}
+
+table th {
+	padding: 12px 14px;
+	background: var(--fw-mist);
+	border: 1px solid var(--fw-line);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	color: var(--fw-ink);
+	text-align: left;
+}
+
+table td {
+	padding: 12px 14px;
+	border: 1px solid var(--fw-line);
+	color: var(--fw-body);
+}
+
+table td:first-child {
+	font-family: var(--fw-mono);
+	color: var(--fw-ink);
+}
+
+.form-control,
+.search__input,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+textarea,
+select {
+	border: 1px solid var(--fw-line-strong);
+	border-radius: var(--fw-r-xs);
+	background: var(--fw-canvas);
+	color: var(--fw-ink);
+	font-family: var(--fw-font);
+	font-size: 15px;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-control:focus,
+.search__input:focus,
+input:focus,
+textarea:focus,
+select:focus {
+	border-color: var(--fw-accent);
+	box-shadow: 0 0 0 3px rgba(255, 201, 26, 0.28);
+	outline: none;
+}
+
+/* ---------- 10. 页头 ---------- */
+#site-header .nav-link {
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+}
+
+#site-header.nav-fixed {
+	background: var(--fw-canvas);
+	border-bottom: 1px solid var(--fw-line);
+	box-shadow: 0 1px 2px rgba(11, 35, 65, 0.05);
+}
+
+#site-header.nav-fixed .nav-link {
+	color: var(--fw-ink);
+}
+
+.navbar-nav .nav-item.dropdown .dropdown-menu {
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-sm);
+	box-shadow: var(--fw-shadow-2);
+	padding: 6px;
+}
+
+.navbar-nav .nav-item.dropdown .dropdown-menu .dropdown-item {
+	padding: 10px 16px;
+	font-size: 15px;
+	color: var(--fw-ink);
+	border-radius: var(--fw-r-xs);
+}
+
+.navbar-nav .nav-item.dropdown .dropdown-menu .dropdown-item:hover,
+.navbar-nav .nav-item.dropdown .dropdown-menu .dropdown-item:focus {
+	background: var(--fw-mist);
+	color: var(--fw-ink);
+}
+
+/* ---------- 11. 内页横幅与面包屑 ---------- */
+/* 默认横幅原来压 55% 深蓝，整片发灰；降到 22%，图片本色出来，白字仍可读 */
+.inner-banner::before,
+.inner-banner:before {
+	background: rgba(11, 35, 65, 0.22);
+}
+
+/* 四个产品分类页各自的内页横幅：只改这四页，其它内页仍用默认横幅 */
+body.fw-page-nylon-zipper .inner-banner {
+	background-image: url("../images/factory/nylon-banner-1920x500.jpg") !important;
+}
+
+body.fw-page-metal-zipper .inner-banner {
+	background-image: url("../images/factory/metal-banner-1920x500.jpg") !important;
+}
+
+body.fw-page-plastic-zipper .inner-banner {
+	background-image: url("../images/factory/resin-banner-1920x500.jpg") !important;
+}
+
+body.fw-page-zipper-slider .inner-banner {
+	background-image: url("../images/factory/slider-banner-1920x500.jpg") !important;
+}
+
+body.fw-page-nylon-zipper .inner-banner,
+body.fw-page-metal-zipper .inner-banner,
+body.fw-page-plastic-zipper .inner-banner,
+body.fw-page-zipper-slider .inner-banner {
+	background-position: center center !important;
+	background-size: cover !important;
+}
+
+/* 遮罩：深色图（金属/树脂）只留薄薄一层，暖色回得来；
+   亮色图（尼龙/拉头）用上深下清的渐变，只压住导航那一条，图身保持本色 */
+body.fw-page-metal-zipper .inner-banner:before,
+body.fw-page-metal-zipper .inner-banner::before,
+body.fw-page-plastic-zipper .inner-banner:before,
+body.fw-page-plastic-zipper .inner-banner::before {
+	background: rgba(7, 23, 43, 0.14);
+}
+
+body.fw-page-nylon-zipper .inner-banner:before,
+body.fw-page-nylon-zipper .inner-banner::before {
+	background: transparent;
+}
+
+/* 尼龙页不压暗，白字在亮黄底上就飘了，顶部未吸顶时改成深蓝字、换深色版 logo */
+body.fw-page-nylon-zipper #site-header:not(.nav-fixed) .nav-link,
+body.fw-page-nylon-zipper #site-header:not(.nav-fixed) .navbar-brand {
+	color: var(--fw-ink);
+}
+
+body.fw-page-nylon-zipper #site-header:not(.nav-fixed) .fw-logo-light {
+	display: none !important;
+}
+
+body.fw-page-nylon-zipper #site-header:not(.nav-fixed) .fw-logo-dark {
+	display: block !important;
+}
+
+body.fw-page-zipper-slider .inner-banner:before,
+body.fw-page-zipper-slider .inner-banner::before {
+	background: linear-gradient(
+		180deg,
+		rgba(7, 23, 43, 0.78) 0%,
+		rgba(7, 23, 43, 0.52) 26%,
+		rgba(7, 23, 43, 0.18) 62%,
+		rgba(7, 23, 43, 0) 100%
+	);
+}
+
+.w3l-breadcrumb {
+	padding: 14px 0;
+	border-bottom: 1px solid var(--fw-line);
+	background: var(--fw-canvas);
+}
+
+.breadcrumbs-custom-path li {
+	font-size: 13px;
+	color: var(--fw-muted);
+}
+
+.breadcrumbs-custom-path li a {
+	color: var(--fw-ink);
+	font-weight: 500;
+}
+
+.breadcrumbs-custom-path li a:hover {
+	color: var(--fw-ink);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-color: var(--fw-accent);
+}
+
+/* ---------- 12. 页脚 ---------- */
+.footer-28 {
+	background: var(--fw-ink);
+	color: var(--fw-on-dark-soft);
+}
+
+.footer-28 h4 {
+	color: var(--fw-on-dark);
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.footer-28 p {
+	color: var(--fw-on-dark-soft);
+	font-size: 14px;
+	line-height: 1.8;
+}
+
+.footer-title-28 {
+	position: relative;
+	margin-bottom: 16px;
+	padding-left: 26px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--fw-on-dark) !important;
+}
+
+.footer-28 h6.footer-title-28 {
+	font-size: 12px;
+	line-height: 1.4;
+	margin-bottom: 16px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--fw-on-dark) !important;
+}
+
+/* 订阅卡：白卡压在深蓝页脚上，卡内文字必须回到深色，否则白字压白底看不见 */
+.w3l-forms-9 {
+	background: var(--fw-canvas);
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-sm);
+	box-shadow: var(--fw-shadow-1);
+}
+
+#newsletter h4 {
+	margin-bottom: 6px;
+	font-size: 20px;
+	font-weight: 600;
+	color: var(--fw-ink);
+}
+
+#newsletter p {
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--fw-body);
+}
+
+#newsletter .form-control {
+	height: 52px;
+	padding: 0 18px;
+	background: var(--fw-mist);
+	border: 1px solid var(--fw-line-strong);
+	border-radius: var(--fw-r-xs) 0 0 var(--fw-r-xs);
+	color: var(--fw-ink);
+	font-size: 15px;
+}
+
+#newsletter button,
+#newsletter .btn {
+	min-width: 104px;
+	height: 52px;
+	padding: 0 26px;
+	background: var(--fw-accent);
+	border: 1px solid var(--fw-accent-deep);
+	border-radius: 0 var(--fw-r-xs) var(--fw-r-xs) 0;
+	color: var(--fw-on-accent);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	white-space: nowrap;
+}
+
+#newsletter button:hover,
+#newsletter .btn:hover {
+	background: var(--fw-accent-deep);
+	color: var(--fw-on-accent);
+}
+
+/* 社交圆按钮：原来白圆 + 白图标（图标看不见），改成透明描边圆 */
+.footer-28 ul.social-icons li a {
+	display: inline-block;
+	text-decoration: none;
+}
+
+.footer-28 ul.social-icons li a span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	font-size: 15px;
+	background: transparent !important;
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	border-radius: var(--fw-r-pill);
+	color: var(--fw-on-dark-soft) !important;
+	line-height: 1;
+}
+
+.footer-28 ul.social-icons li a span:hover {
+	background: var(--fw-accent) !important;
+	border-color: var(--fw-accent);
+	color: var(--fw-on-accent) !important;
+}
+
+/* 版权条：去掉内嵌深色块，改成一条分隔线 */
+.footer-28 .midd-footer-28 {
+	background: transparent;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	margin-top: 48px;
+	padding-top: 20px;
+}
+
+.footer-28 .midd-footer-28 .copy-footer-28 {
+	font-size: 13px;
+	color: var(--fw-on-dark-soft) !important;
+}
+
+.footer-title-28::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 18px;
+	height: 3px;
+	margin-top: -1.5px;
+	background: var(--fw-accent);
+}
+
+.footer-list-28 ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.footer-list-28 li a {
+	color: var(--fw-on-dark-soft);
+	font-size: 14px;
+	line-height: 2;
+	text-decoration: none;
+}
+
+.footer-list-28 li a:hover {
+	color: var(--fw-accent);
+}
+
+.footer-list-28 li a .fa {
+	color: var(--fw-on-dark-soft);
+}
+
+.footer-list-28 li a:hover .fa {
+	color: var(--fw-accent);
+}
+
+.main-social-footer-28 .social-icons li a {
+	color: var(--fw-on-dark-soft);
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+.main-social-footer-28 .social-icons li a:hover {
+	color: var(--fw-accent);
+	border-color: var(--fw-accent);
+}
+
+.midd-footer-28 {
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	background: var(--fw-dark);
+}
+
+.copy-footer-28 {
+	margin: 0;
+	font-size: 13px;
+	color: var(--fw-on-dark-soft) !important;
+}
+
+/* ---------- 13. 工厂数字带 ---------- */
+.w3l-stats .stats_info p.counter {
+	font-family: var(--fw-mono);
+	font-size: 56px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--fw-ink);
+	margin-bottom: 12px;
+}
+
+.w3l-stats .stats_info h4 {
+	margin-bottom: 0;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--fw-muted);
+}
+
+.stats-left {
+	background: var(--fw-mist);
+	border-radius: 0;
+}
+
+/* ---------- 14. 详情页：画廊与 FAQ ---------- */
+.pd-main,
+.pd-thumb,
+.pd-desc-img {
+	border-radius: var(--fw-r-sm);
+	background: var(--fw-mist);
+}
+
+.fw-faq {
+	background: var(--fw-mist);
+	border-top: 1px solid var(--fw-line);
+}
+
+.fw-faq-head h3 {
+	font-size: 26px;
+	color: var(--fw-ink);
+}
+
+.fw-faq-head p {
+	color: var(--fw-body);
+}
+
+.fw-faq-list {
+	border-top: 1px solid var(--fw-line);
+}
+
+.fw-faq-item {
+	border-bottom: 1px solid var(--fw-line);
+}
+
+.fw-faq-item summary {
+	color: var(--fw-ink);
+}
+
+.fw-faq-item p {
+	color: var(--fw-body);
+}
+
+/* 首屏 CTA：模板把 banner 里所有 <p> 都 display:none 了，连带把按钮藏掉，这里只放出最后一段 */
+.w3l-main-slider .banner-info-bg > p:last-of-type {
+	display: block !important;
+	margin-top: 28px !important;
+	opacity: 1;
+}
+
+.w3l-main-slider .banner-info-bg .btn-outline-light {
+	padding: 11px 26px;
+	min-height: 46px;
+	background: var(--fw-accent);
+	border: 1px solid var(--fw-accent-deep);
+	border-radius: var(--fw-r-md);
+	color: var(--fw-on-accent);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.w3l-main-slider .banner-info-bg .btn-outline-light:hover {
+	background: var(--fw-accent-deep);
+	border-color: var(--fw-accent-deep);
+	color: var(--fw-on-accent);
+}
+
+/* 悬浮询盘：原来是一张橙色位图压在中线，改成右下角一枚深蓝胶囊 */
+.fw-float-cta {
+	left: auto !important;
+	right: 24px !important;
+	bottom: 24px !important;
+	width: auto !important;
+	max-width: none !important;
+	transform: none !important;
+	animation: none !important;
+}
+
+.fw-float-cta img {
+	display: none;
+}
+
+.fw-float-cta a {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 22px;
+	height: 52px;
+	background: var(--fw-ink);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: var(--fw-r-md);
+	color: var(--fw-on-dark);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-decoration: none;
+	box-shadow: 0 12px 28px rgba(11, 35, 65, 0.24);
+}
+
+.fw-float-cta a::before {
+	content: "";
+	width: 18px;
+	height: 3px;
+	background: var(--fw-accent);
+}
+
+.fw-float-cta a::after {
+	content: "联系我们 · 获取报价";
+	white-space: nowrap;
+}
+
+.fw-float-cta a:hover {
+	background: var(--fw-ink-soft);
+	color: var(--fw-on-dark);
+}
+
+@media (max-width: 767.98px) {
+	.fw-float-cta {
+		right: 12px !important;
+		bottom: 12px !important;
+	}
+
+	.fw-float-cta a {
+		height: 46px;
+		padding: 0 16px;
+		font-size: 13px;
+	}
+}
+
+/* ---------- 15. 响应式 ---------- */
+@media (max-width: 991.98px) {
+	.title-w3l {
+		font-size: 28px !important;
+	}
+
+	.fw-step-num {
+		font-size: 24px;
+	}
+
+	.w3l-stats .stats_info p.counter {
+		font-size: 44px;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.title-w3l {
+		font-size: 24px !important;
+		line-height: 1.3 !important;
+	}
+
+	body {
+		font-size: 15px;
+	}
+
+	.btn-style {
+		padding: 11px 20px;
+	}
+
+	.w3l-stats .stats_info p.counter {
+		font-size: 36px;
+	}
+
+	.fw-step {
+		padding: 22px 20px;
+	}
+}
+
+/* 表格在窄屏不横向溢出：转成两列堆叠 */
+@media (max-width: 575.98px) {
+	table {
+		font-size: 13px;
+	}
+
+	table th,
+	table td {
+		padding: 10px;
+	}
+}
+
+/* ---------- 16. 首页专区修正 ---------- */
+
+/* 首屏：标题降一档、眉首改白字 + 黄条（黄不再做小字） */
+.w3l-main-slider .banner-info-bg h5 {
+	max-width: 760px;
+	font-size: 40px;
+	line-height: 1.22;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.w3l-main-slider .banner-info-bg h6 {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 18px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	color: #e8eef6;
+}
+
+.w3l-main-slider .banner-info-bg h6::before {
+	content: "";
+	display: block;
+	width: 24px;
+	height: 3px;
+	background: var(--fw-accent);
+}
+
+.w3l-main-slider .banner-info-bg .btn-style {
+	border-radius: var(--fw-r-md);
+	padding: 11px 26px;
+	min-height: 46px;
+}
+
+/* 首屏右下黄条：白字改深蓝字（白字压在 #FFC91A 上只有 1.8:1） */
+.w3l-industry-address .one-address .content p {
+	margin-bottom: 4px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	color: rgba(11, 35, 65, 0.72);
+}
+
+.w3l-industry-address .one-address .content h5 {
+	font-family: var(--fw-mono);
+	font-size: 17px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	color: var(--fw-ink);
+}
+
+.w3l-industry-address .one-address .content h5 a {
+	color: var(--fw-ink);
+	text-decoration: none;
+}
+
+/* 首屏右侧信息条：主题缺 FontAwesome 字体，圆形图标显示为空圈，直接去掉，让文字对齐 */
+.w3l-industry-address .one-address .ad-icon {
+	display: none;
+}
+
+.w3l-industry-address .one-address {
+	gap: 18px;
+	padding: 34px 36px;
+}
+
+/* 正文小清单：补回黄色方块标记 */
+.w3l-right-book {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.w3l-right-book li {
+	position: relative;
+	margin-bottom: 10px;
+	padding-left: 24px;
+	font-size: 15px;
+	line-height: 1.8;
+	color: var(--fw-body);
+}
+
+.w3l-right-book li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.6em;
+	width: 8px;
+	height: 8px;
+	background: var(--fw-accent);
+}
+
+/* 首页服务六卡：橙色强调统一回黄 + 深蓝，降圆角去重影 */
+.fw-svc .svc-eyebrow {
+	color: var(--fw-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	gap: 0;
+}
+
+.fw-svc .svc-eyebrow::before {
+	width: 24px;
+	height: 3px;
+	border-radius: 0;
+	background: var(--fw-accent);
+	margin-right: 12px;
+}
+
+.fw-svc .svc-eyebrow::after {
+	display: none;
+}
+
+.fw-svc .svc-head h3 {
+	margin-top: 18px;
+	font-size: 34px;
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	color: var(--fw-ink);
+}
+
+.fw-svc .svc-head p {
+	color: var(--fw-body);
+	font-size: 15px;
+	max-width: 560px;
+}
+
+.fw-svc .svc-card {
+	aspect-ratio: 4 / 3.8;
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-sm);
+	box-shadow: none;
+	background: var(--fw-canvas);
+}
+
+.fw-svc .svc-card:hover,
+.fw-svc .svc-card.is-hover {
+	transform: translateY(-2px);
+	box-shadow: var(--fw-shadow-2);
+	border-color: var(--fw-line-strong);
+}
+
+.fw-svc .svc-media::before {
+	background: linear-gradient(160deg, #fbfcfd 0%, var(--fw-mist) 100%);
+}
+
+.fw-svc .svc-index {
+	font-family: var(--fw-mono);
+	font-size: 34px;
+	font-weight: 700;
+	color: rgba(11, 35, 65, 0.10);
+}
+
+.fw-svc .svc-icon {
+	width: 44px;
+	height: 44px;
+	border-radius: var(--fw-r-xs);
+	background: var(--fw-mist);
+}
+
+.fw-svc .svc-title {
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--fw-ink);
+}
+
+.fw-svc .svc-desc {
+	font-size: 14px;
+	line-height: 1.75;
+	color: var(--fw-body);
+}
+
+.fw-svc .svc-more {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--fw-ink);
+}
+
+.fw-svc .svc-badge {
+	border-radius: var(--fw-r-xs);
+	box-shadow: none;
+	border: 1px solid var(--fw-line);
+}
+
+.fw-svc .svc-card:hover .svc-badge,
+.fw-svc .svc-card.is-hover .svc-badge {
+	background: var(--fw-ink);
+}
+
+/* 联系区块：白卡压深蓝，去掉 8px 圆角与散阴影 */
+.w3l-content-mid .welcome-left {
+	padding: 36px 34px;
+	background: var(--fw-canvas);
+	border: 1px solid var(--fw-line);
+	border-top: 3px solid var(--fw-accent);
+	border-radius: var(--fw-r-sm);
+	box-shadow: var(--fw-shadow-2);
+}
+
+/* 行业动态三卡：描边卡片、日期做小字、管理员名去黄 */
+.w3l-text-11 .card {
+	background: var(--fw-canvas);
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-sm);
+	box-shadow: none;
+	overflow: hidden;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.w3l-text-11 .card:hover {
+	border-color: var(--fw-line-strong);
+	box-shadow: var(--fw-shadow-2);
+}
+
+.w3l-text-11 .card-img-bottom {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 0;
+}
+
+.w3l-text-11 .card-body {
+	padding: 20px 22px 24px !important;
+}
+
+.w3l-text-11 .card-body h6 {
+	margin-top: 0 !important;
+	font-family: var(--fw-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: var(--fw-muted);
+}
+
+.w3l-text-11 .card-body .admin {
+	font-size: 12px;
+	color: var(--fw-muted);
+	text-decoration: none;
+}
+
+.w3l-text-11 .card-body .blog-desc {
+	display: inline-block;
+	margin: 10px 0 6px;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.5;
+	color: var(--fw-ink);
+}
+
+.w3l-text-11 .card-body p {
+	font-size: 14px;
+	line-height: 1.75;
+	color: var(--fw-body);
+}
+
+/* 工厂概况深色带：标题反白 */
+.w3l-stats .title-w3l.two {
+	color: var(--fw-on-dark);
+}
+
+.w3l-stats .title-subhny.two {
+	color: var(--fw-on-dark-soft);
+}
+
+/* 数字区：号码、标签、正文对齐 */
+.w3l-stats .stats_info {
+	padding: 18px 8px 22px;
+}
+
+.w3l-stats .stats_info p:not(.counter) {
+	font-size: 14px;
+	line-height: 1.8;
+	color: var(--fw-body);
+}
+
+/* 客户评价卡 */
+.w3l-testimonials .card {
+	border: 1px solid var(--fw-line);
+	border-radius: var(--fw-r-sm);
+	box-shadow: none;
+}
+
+/* 首屏类目卡图片统一 4:3，避免手机上整块图拉成一米长 */
+.w3l-categories .category-thumb {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+}
+
+.w3l-categories .category-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* 桌面端把类目图竖向拉高：单卡仍是一行四张，但图片从 4:3 变成接近方形，
+   可视面积放大约 45%，名称条同步加大 */
+@media (min-width: 992px) {
+	.w3l-categories .category-thumb {
+		aspect-ratio: 1 / 1;
+	}
+
+	.w3l-categories .category-label {
+		padding: 20px 10px;
+		font-size: 20px;
+	}
+}
+
+/* 触屏与窄屏：关闭背景固定，避免 iOS 与安卓滚动抖动 */
+@media (max-width: 991.98px) {
+	.w3l-content-mid {
+		background-attachment: scroll;
+	}
+
+	/* 首屏信息条原来是绝对定位叠在图上，手机上会溢出并把首屏压扁，改成正常文档流 */
+	.w3l-industry-address {
+		position: static;
+		display: block;
+		max-width: none;
+		margin-top: -1px;
+	}
+
+	.w3l-industry-address .one-address {
+		width: 100%;
+		justify-content: flex-start;
+		padding: 22px 24px;
+	}
+
+	.w3l-main-slider .banner-info-bg h5 {
+		font-size: 32px;
+		line-height: 1.3;
+	}
+
+	.fw-svc .svc-head h3 {
+		font-size: 26px;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.w3l-main-slider .banner-info-bg h5 {
+		font-size: 26px;
+		line-height: 1.35;
+	}
+
+	.w3l-industry-address .one-address {
+		padding: 24px 20px;
+	}
+
+	.w3l-content-mid .welcome-left {
+		padding: 26px 20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.product-card,
+	.w3l-categories .col-lg-3,
+	.w3l-categories .col-md-6,
+	.w3l-categories .col-sm-12,
+	.fw-cat-card {
+		transition: none;
+	}
+
+	.product-card:hover,
+	.w3l-categories .col-lg-3:hover,
+	.w3l-categories .col-md-6:hover,
+	.w3l-categories .col-sm-12:hover,
+	.fw-cat-card:hover {
+		transform: none;
+	}
+}
